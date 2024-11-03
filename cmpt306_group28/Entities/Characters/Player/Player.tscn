@@ -21,3 +21,7 @@ player = NodePath("..")
 texture = ExtResource("2_kf2x3")
 
 [node name="Components" type="Node2D" parent="."]
+
+[node name="Guns" type="Node2D" parent="Components"]
+
+[node name="PowerUps" type="Node2D" parent="Components"]
