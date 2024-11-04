@@ -7,7 +7,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqtrr"]
 
 [node name="Player" type="CharacterBody2D"]
-position = Vector2(549, 27)
 script = ExtResource("1_nohft")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

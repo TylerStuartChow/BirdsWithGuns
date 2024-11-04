@@ -18,6 +18,8 @@ func _ready() -> void:
 	is_jumping = false
 	#when the game starts the player is floating in place. They will need to press the jump button.
 	is_floating = true
+	if gun_node.get_child_count() > 0:
+		cur_weapon = gun_node.get_child(0)
 
 func _physics_process(delta: float) -> void:
 	if !is_floating:

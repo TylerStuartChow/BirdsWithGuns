@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://bgti1xp7jiyqb"]
+
+[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
+[ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
+[ext_resource type="PackedScene" uid="uid://cs8bgjj14cdsr" path="res://Entities/Characters/Enemy/AIPath.tscn" id="3_ie7c8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
+size = Vector2(106, 98)
+
+[node name="TemplateEnemy" type="CharacterBody2D"]
+script = ExtResource("1_2o63d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_x8ave")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.75, 0.75)
+
+[node name="Placeholder" type="Sprite2D" parent="Visual"]
+texture = ExtResource("1_0bhy7")
+
+[node name="Components" type="Node2D" parent="."]
+
+[node name="Guns" type="Node2D" parent="Components"]
+
+[node name="Path" type="Node2D" parent="Components"]
+
+[node name="AIPath" parent="Components/Path" instance=ExtResource("3_ie7c8")]
