@@ -7,8 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
 size = Vector2(106, 98)
 
-[node name="TemplateEnemy" type="CharacterBody2D"]
+[node name="Rushing_enemy" type="CharacterBody2D"]
 script = ExtResource("1_2o63d")
+health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_x8ave")

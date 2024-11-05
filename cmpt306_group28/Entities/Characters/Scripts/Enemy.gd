@@ -5,7 +5,6 @@ class_name Enemy
 #-cur_weapon
 
 @onready var gun_node = $Components/Guns
-
 #var paths: Array[AIPath]
 
 var current_destination: int
@@ -52,15 +51,12 @@ func rush(delta: float) -> void:
 		#position.x -= rush_speed
 	timer += delta
 	
-	
-
-#While no health exists just a-almost-stub func for coliding with rushing enemy type
-func _on_body_entered(body):
-	if body.is_in_group("Player"):
-		body.take_damage(10)
 
 func _physics_process(delta: float) -> void:
-		if player:
+	var enemy_type = self.name
+	print(enemy_type)
+	if player:
+		if (enemy_type == "Rushing_enemy"):
 			follow(delta)
 			rush(delta)
 	
