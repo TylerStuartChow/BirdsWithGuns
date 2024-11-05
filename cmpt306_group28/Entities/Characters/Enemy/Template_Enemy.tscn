@@ -12,6 +12,7 @@ script = ExtResource("1_2o63d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_x8ave")
+one_way_collision = true
 
 [node name="Visual" type="Node2D" parent="."]
 scale = Vector2(0.75, 0.75)
