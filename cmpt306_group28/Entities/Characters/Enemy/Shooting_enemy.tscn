@@ -28,3 +28,9 @@ texture = ExtResource("1_0bhy7")
 [node name="Path" type="Node2D" parent="Components"]
 
 [node name="AIPath" parent="Components/Path" instance=ExtResource("3_ie7c8")]
+
+[node name="AIPath2" parent="Components/Path" instance=ExtResource("3_ie7c8")]
+
+[node name="AIPath3" parent="Components/Path" instance=ExtResource("3_ie7c8")]
+
+[node name="AIPath4" parent="Components/Path" instance=ExtResource("3_ie7c8")]

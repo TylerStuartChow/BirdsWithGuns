@@ -9,7 +9,7 @@ var paths: Array[AIPath]
 
 var DIFFICULTY = 0
 
-var current_destination: int
+var current_destination: int = 2
 
 var path_wait: float
 var is_waiting: bool
@@ -94,8 +94,8 @@ func shoot():
 	pass
 
 func move():
-	#move to paths[current_destination].position
-	pass
+	#pass
+	position = paths[current_destination].position
 
 func Die():
 	queue_free()

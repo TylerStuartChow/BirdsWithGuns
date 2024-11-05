@@ -1,15 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://dead2pt3luyhh"]
+[gd_scene load_steps=3 format=3 uid="uid://dead2pt3luyhh"]
 
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
-[ext_resource type="PackedScene" uid="uid://bgti1xp7jiyqb" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="2_cw82k"]
 [ext_resource type="PackedScene" uid="uid://bgti1xp7jiyqb" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_w6he5"]
 
 [node name="Main" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
-position = Vector2(68, 349)
+position = Vector2(115, 348)
 
-[node name="Rushing_enemy" parent="." instance=ExtResource("2_cw82k")]
+[node name="Rushing_enemy" parent="." instance=ExtResource("3_w6he5")]
 position = Vector2(1048, 171)
 
 [node name="Shooting_enemy" parent="." instance=ExtResource("3_w6he5")]
