@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://fxvq4xo527wg"]
+
+[ext_resource type="Script" path="res://Entities/Characters/Scripts/Player.gd" id="1_nohft"]
+[ext_resource type="Script" path="res://Entities/Characters/Scripts/PlayerView.gd" id="2_fa7o8"]
+[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="2_kf2x3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqtrr"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_nohft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gqtrr")
+
+[node name="Visual" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("2_fa7o8")
+player = NodePath("..")
+
+[node name="Icon" type="Sprite2D" parent="Visual"]
+texture = ExtResource("2_kf2x3")
+
+[node name="Components" type="Node2D" parent="."]
+
+[node name="Guns" type="Node2D" parent="Components"]
+
+[node name="PowerUps" type="Node2D" parent="Components"]
