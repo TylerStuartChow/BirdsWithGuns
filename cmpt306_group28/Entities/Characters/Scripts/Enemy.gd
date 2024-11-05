@@ -5,7 +5,7 @@ class_name Enemy
 #-cur_weapon
 
 @onready var gun_node = $Components/Guns
-
+#@onready var collision = $CollisionShape2D
 #var paths: Array[AIPath]
 
 var current_destination: int
@@ -15,12 +15,17 @@ var is_waiting: bool
 
 var player = null
 var follow_speed = 100
-
+var timer = 0
+var linger = 3
 
 
 func _ready() -> void:
 	player = get_parent().get_node("Player")
 	
+	var collision = move_and_collide(Vector2(0, -10))  # Adjust direction as needed
+	if collision:
+		print("Collision detected with:", collision.get_collider().name)
+		
 	if gun_node.get_child_count() > 0:
 		#sets the current weapon to the child of gun_node.
 		cur_weapon = gun_node.get_child(0)
@@ -32,14 +37,28 @@ func _ready() -> void:
 	
 	current_destination = 0
 
+
+#This allows for an enemy to follow the height of the player
 func follow(delta: float) -> void:
-	if player:
-		if abs(player.position.y-position.y) > 40:
+	if abs(player.position.y-position.y) > 40:
 			position.y = lerp(position.y, player.position.y, follow_speed * delta/100)
 
 
+func rush(delta: float) -> void:
+	var rush_speed = 10
+	if timer > linger:
+		position.x -= rush_speed
+	timer += delta
+
+#While no health exists just a-almost-stub func for coliding with rushing enemy type
+func _on_body_entered(body):
+	if body.is_in_group("Player"):
+		body.take_damage(10)
+
 func _physics_process(delta: float) -> void:
-		follow(delta)
+		if player:
+			follow(delta)
+			rush(delta)
 	
 	#follow_path(delta)
 
@@ -59,7 +78,7 @@ func follow_path(delta: float):
 			#move()
 		#else:
 			#path_wait = paths[current_destination].wait_time
-			is_waiting = true
+			#is_waiting = true
 			#current_destination += 1
 			
 			#if the enemy reaches the end of its path, then it dies.
