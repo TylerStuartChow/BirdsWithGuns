@@ -34,8 +34,8 @@ func _ready() -> void:
 
 func follow(delta: float) -> void:
 	if player:
-		if abs(player.position.y-position.y) > 200:
-			position.y = player.position.y
+		if abs(player.position.y-position.y) > 40:
+			position.y = lerp(position.y, player.position.y, follow_speed * delta/100)
 
 
 func _physics_process(delta: float) -> void:
