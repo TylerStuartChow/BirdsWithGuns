@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://bgti1xp7jiyqb"]
+[gd_scene load_steps=5 format=3 uid="uid://bsv7tj3hjkayy"]
 
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
@@ -9,6 +9,7 @@ size = Vector2(106, 98)
 
 [node name="Shooting_enemy" type="CharacterBody2D"]
 script = ExtResource("1_2o63d")
+difficulty = 2
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

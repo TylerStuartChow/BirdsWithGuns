@@ -23,14 +23,20 @@ extends Node
 var score = 0.0 #TODO: temporary variable until the score system is set up
 var waveStartTime = 5.0
 
-# TODO: set enemyArray to something
-@export var enemyArray: Array[PackedScene] = [] # array of all the types of regular enemies that can spawn 
+ # array of all the types of regular enemies that can spawn
+@export var enemyArray: Array[Enemy] = [] 
+
+
+
+
 var enemyWave = []
 var prevEnemySpawnTime = 0.0 # the time when the previous enemy was spawned, used to prevent too many enemies from spawning at the same time
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	print(enemyArray[1].difficulty)
+	
 	CreateEnemyWave()
 
 

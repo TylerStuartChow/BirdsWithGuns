@@ -1,8 +1,0 @@
-[gd_scene load_steps=3 format=3 uid="uid://blm2m8a55fp8"]
-
-[ext_resource type="Script" path="res://Level/Level Components/Scripts/EnemySpawner.gd" id="1_uge1o"]
-[ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="2_p2jnx"]
-
-[node name="Spawner" type="Node2D"]
-script = ExtResource("1_uge1o")
-enemyArray = Array[ExtResource("2_p2jnx")]([null, null])

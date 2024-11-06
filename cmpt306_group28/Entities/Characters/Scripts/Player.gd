@@ -20,8 +20,8 @@ var fire_rate: float = 0.2
 var fire_timer: float = 0.0
 var facing_direction = Vector2.RIGHT
 
-const score_label = preload("res://Assets/Visual/Label/ScoreLabel.tscn")
-var score_label_instance: Label
+#const score_label = preload("res://Assets/Visual/Label/ScoreLabel.tscn")
+#var score_label_instance: Label
 
 func _ready() -> void:
 	is_jumping = false
@@ -30,8 +30,8 @@ func _ready() -> void:
 	if gun_node.get_child_count() > 0:
 		cur_weapon = gun_node.get_child(0)
 	
-	score_label_instance = score_label.instantiate()
-	add_child(score_label_instance)
+	#score_label_instance = score_label.instantiate()
+	#add_child(score_label_instance)
 	
 
 func _physics_process(delta: float) -> void:
@@ -57,8 +57,8 @@ func _physics_process(delta: float) -> void:
 		shoot()
 		fire_timer = fire_rate
 		
-	score_label_instance.add_point(1 * delta)
-	score_label_instance.position = Vector2(10, 10)
+	#score_label_instance.add_point(1 * delta)
+	#score_label_instance.position = Vector2(10, 10)
 
 #shoot function for the player
 func shoot():
@@ -77,7 +77,8 @@ func shoot():
 
 #signal that adds 1 to the score when a bullet hits an enemy
 func _on_bullet_hit():
-	score_label_instance.add_point(1)
+	pass
+	#score_label_instance.add_point(1)
 
 #TODO: Add functionality for powerups.
 func SpawnPowerUps(powerup):

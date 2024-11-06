@@ -11,6 +11,7 @@ var paths: Array[AIPath]
 
 var dead: bool = false
 var DIFFICULTY = 0
+@export var difficulty: int
 
 var current_destination: int
 
@@ -66,23 +67,6 @@ func rush(delta: float) -> void:
 	timer += delta
 	
 
-
-#This allows for an enemy to follow the height of the player
-func follow(delta: float) -> void:
-	if abs(player.position.y-position.y) > 40:
-			position.y = lerp(position.y, player.position.y, follow_speed * delta/100)
-
-
-func rush(delta: float) -> void:
-	var rush_speed = 10
-	if timer > linger:
-		var collision = move_and_collide(Vector2(-rush_speed,0))
-		if collision:
-			print("collision")
-			Die()
-			player.health-=10
-			print(player.health)
-	timer += delta
 	
 
 func _physics_process(delta: float) -> void:
@@ -136,9 +120,6 @@ func follow_path(delta: float):
 				Die()
 
 
-
-func shoot():
-	pass
 
 func shoot():
 	var bullet = bullet_path.instantiate()
