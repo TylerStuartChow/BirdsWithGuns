@@ -7,6 +7,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqtrr"]
 
 [node name="Player" type="CharacterBody2D"]
+position = Vector2(230, 354)
 script = ExtResource("1_nohft")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -17,6 +18,7 @@ script = ExtResource("2_fa7o8")
 player = NodePath("..")
 
 [node name="Icon" type="Sprite2D" parent="Visual"]
+position = Vector2(-62, -24)
 texture = ExtResource("2_kf2x3")
 
 [node name="Components" type="Node2D" parent="."]

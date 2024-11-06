@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4vcp0roaber4"]
+
+[ext_resource type="PackedScene" uid="uid://da7qh3i7t5jty" path="res://Power-ups/Non-Guns/shield.tscn" id="1_ho5c2"]
+[ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Shield" parent="." instance=ExtResource("1_ho5c2")]
+position = Vector2(691, 310)
+
+[node name="Player" parent="." instance=ExtResource("1_recvs")]
+
+[node name="Shield2" parent="." instance=ExtResource("1_ho5c2")]
+position = Vector2(1064, 308)

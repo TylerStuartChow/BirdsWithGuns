@@ -6,6 +6,7 @@ class_name Player
 
 @onready var gun_node = $Components/Guns
 @onready var powerUp_node = $Components/PowerUps
+@onready var col = $CollisionShape2D
 
 var JUMP: float = -1000
 var GRAVITY: float = 50
