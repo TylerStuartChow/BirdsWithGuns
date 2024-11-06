@@ -14,6 +14,11 @@ var MAX_VELOCITY: float = 600
 var is_jumping: bool
 var is_floating: bool
 
+const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
+var fire_rate: float = 0.2
+var fire_timer: float = 0.0
+var facing_direction = Vector2.RIGHT
+
 func _ready() -> void:
 	is_jumping = false
 	#when the game starts the player is floating in place. They will need to press the jump button.
@@ -37,6 +42,25 @@ func _physics_process(delta: float) -> void:
 		is_floating = false
 
 	move_and_collide(velocity * delta)
+	
+	#code for the rate of shooting
+	fire_timer -= delta
+	if fire_timer <= 0:
+		shoot()
+		fire_timer = fire_rate
+
+#shoot function for the player
+func shoot():
+	var bullet = bullet_path.instantiate()
+	
+	var bullet_offset = facing_direction * 50  # Adjust '20' as needed
+	bullet.position = global_position
+	
+	bullet.direction = Vector2.RIGHT
+	bullet.top_level = true
+	bullet.zdex = z_index - 1
+	
+	get_tree().current_scene.add_child(bullet)
 
 #TODO: Add functionality for powerups.
 func SpawnPowerUps(powerup):
