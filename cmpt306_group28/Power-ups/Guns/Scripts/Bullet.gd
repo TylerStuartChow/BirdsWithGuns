@@ -19,6 +19,7 @@ func is_off_screen() -> bool:
 	var viewport_rect = get_viewport_rect()
 	return !viewport_rect.has_point(global_position)
 
+#function to signal when a bullet hits an enemy
 func _on_body_entered(body):
 	if body.is_in_group("enemies"):
 		emit_signal("hit_enemy", body)
