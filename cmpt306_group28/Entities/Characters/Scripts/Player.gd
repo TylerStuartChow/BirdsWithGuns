@@ -14,6 +14,7 @@ var MAX_VELOCITY: float = 600
 var is_jumping: bool
 var is_floating: bool
 
+#shooting related vars
 const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
 var fire_rate: float = 0.2
 var fire_timer: float = 0.0
@@ -53,7 +54,7 @@ func _physics_process(delta: float) -> void:
 func shoot():
 	var bullet = bullet_path.instantiate()
 	
-	var bullet_offset = facing_direction * 50  # Adjust '20' as needed
+	var bullet_offset = facing_direction * 50
 	bullet.position = global_position
 	
 	bullet.direction = Vector2.RIGHT

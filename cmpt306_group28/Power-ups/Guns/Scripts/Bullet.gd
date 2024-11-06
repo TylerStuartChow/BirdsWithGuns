@@ -3,6 +3,7 @@ extends Area2D
 @export var speed: float = 1000.0
 @export var direction: Vector2 = Vector2.RIGHT
 var zdex: int
+signal hit_enemy
 
 func _ready() -> void:
 	z_index = zdex
@@ -13,6 +14,12 @@ func _physics_process(delta: float):
 	if is_off_screen():
 		queue_free()
 
+#function to remove the bullet once its off screen
 func is_off_screen() -> bool:
 	var viewport_rect = get_viewport_rect()
 	return !viewport_rect.has_point(global_position)
+
+func _on_body_entered(body):
+	if body.is_in_group("enemies"):
+		emit_signal("hit_enemy", body)
+		queue_free()  # Remove the bullet

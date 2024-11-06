@@ -24,6 +24,8 @@ func _ready() -> void:
 			paths.append(pos)
 	
 	current_destination = 0
+	
+	add_to_group("enemies")
 
 func _physics_process(delta: float) -> void:
 	follow_path(delta)
