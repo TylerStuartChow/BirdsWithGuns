@@ -24,7 +24,7 @@ var score = 0.0 #TODO: temporary variable until the score system is set up
 var waveStartTime = 5.0
 
 # TODO: set enemyArray to something
-var enemyArray # array of all the types of regular enemies that can spawn 
+@export var enemyArray: Array[PackedScene] = [] # array of all the types of regular enemies that can spawn 
 var enemyWave = []
 var prevEnemySpawnTime = 0.0 # the time when the previous enemy was spawned, used to prevent too many enemies from spawning at the same time
 
@@ -78,13 +78,13 @@ func CreateEnemyWave() -> void:
 	
 	# to set base difficulty before it begins ramping up
 	#TODO: set base difficulty threshold and difficulty
-	if (score <= 50): 
+	if (score <= 6): 
 		for num in range(3): #TODO: set amount
 			var spawnTime = randf_range(waveStartTime, waveStartTime + waveDuration)
 			var enemy = gruntEnemy
 			enemyWave.append([spawnTime, enemy])
 		
-		difficulty = 50.0 # to prevent filling the wave with additional grunts
+		difficulty = 6.0 # to prevent filling the wave with additional grunts
 	
 	
 	# if wave creation timed out, fill remaining difficulty with grunt enemies
@@ -102,4 +102,3 @@ func CreateEnemyWave() -> void:
 	
 	enemyWave.sort()
 		
-	
