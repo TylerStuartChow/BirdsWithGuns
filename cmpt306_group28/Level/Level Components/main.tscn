@@ -8,6 +8,10 @@
 
 [node name="Main" type="Node2D"]
 
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" parent="UI" instance=ExtResource("5_btkl1")]
+
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
 position = Vector2(115, 348)
 
@@ -19,7 +23,3 @@ position = Vector2(1048, 171)
 [node name="Spawner" type="Node2D" parent="." node_paths=PackedStringArray("enemyArray")]
 script = ExtResource("3_7ba2e")
 enemyArray = [NodePath("../Rushing_enemy"), null]
-
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[node name="ScoreLabel" parent="CanvasLayer" instance=ExtResource("5_btkl1")]

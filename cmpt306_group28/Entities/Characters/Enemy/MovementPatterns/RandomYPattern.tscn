@@ -7,6 +7,7 @@
 position = Vector2(-3, -3)
 gizmo_extents = 100.0
 script = ExtResource("1_j3saf")
+linger_time = 1.0
 
 [node name="Debug Icon" type="Sprite2D" parent="."]
 modulate = Color(0.348949, 0.725829, 0.25518, 1)
