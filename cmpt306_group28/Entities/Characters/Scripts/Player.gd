@@ -24,15 +24,13 @@ var facing_direction = Vector2.RIGHT
 #var score_label_instance: Label
 
 func _ready() -> void:
+	Gamemanager.player = self
+	
 	is_jumping = false
 	#when the game starts the player is floating in place. They will need to press the jump button.
 	is_floating = true
 	if gun_node.get_child_count() > 0:
 		cur_weapon = gun_node.get_child(0)
-	
-	#score_label_instance = score_label.instantiate()
-	#add_child(score_label_instance)
-	
 
 func _physics_process(delta: float) -> void:
 	if !is_floating:
@@ -77,8 +75,7 @@ func shoot():
 
 #signal that adds 1 to the score when a bullet hits an enemy
 func _on_bullet_hit():
-	pass
-	#score_label_instance.add_point(1)
+	Gamemanager.score += 1
 
 #TODO: Add functionality for powerups.
 func SpawnPowerUps(powerup):

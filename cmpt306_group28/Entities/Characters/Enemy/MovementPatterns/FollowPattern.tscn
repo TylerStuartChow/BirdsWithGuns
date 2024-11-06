@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfr0yen6c8pk"]
+
+[ext_resource type="Script" path="res://Entities/Characters/Scripts/follow_pattern.gd" id="1_tvoe1"]
+[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="2_txorn"]
+
+[node name="FollowPattern" type="Marker2D"]
+gizmo_extents = 100.0
+script = ExtResource("1_tvoe1")
+
+[node name="Debug Icon" type="Sprite2D" parent="."]
+modulate = Color(0.348949, 0.725829, 0.25518, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_txorn")

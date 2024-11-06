@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://bsv7tj3hjkayy"]
+[gd_scene load_steps=6 format=3 uid="uid://bsv7tj3hjkayy"]
 
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
-[ext_resource type="PackedScene" uid="uid://cs8bgjj14cdsr" path="res://Entities/Characters/Enemy/AIPath.tscn" id="3_ie7c8"]
+[ext_resource type="PackedScene" uid="uid://ctj8k33i2nq5o" path="res://Power-ups/Guns/Bullet/Bullet.tscn" id="2_ki6ib"]
+[ext_resource type="PackedScene" uid="uid://djnbjxpdf5nwg" path="res://Entities/Characters/Enemy/MovementPatterns/RandomYPattern.tscn" id="4_is65w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
 size = Vector2(106, 98)
@@ -10,6 +11,7 @@ size = Vector2(106, 98)
 [node name="Shooting_enemy" type="CharacterBody2D"]
 script = ExtResource("1_2o63d")
 difficulty = 2
+bullet_path = ExtResource("2_ki6ib")
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -28,4 +30,4 @@ texture = ExtResource("1_0bhy7")
 
 [node name="Path" type="Node2D" parent="Components"]
 
-[node name="AIPath" parent="Components/Path" instance=ExtResource("3_ie7c8")]
+[node name="RandomYPattern" parent="Components/Path" instance=ExtResource("4_is65w")]

@@ -1,14 +1,17 @@
-[gd_scene load_steps=5 format=3 uid="uid://d1rhuel8lhirs"]
+[gd_scene load_steps=6 format=3 uid="uid://bgti1xp7jiyqb"]
 
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
-[ext_resource type="PackedScene" uid="uid://cs8bgjj14cdsr" path="res://Entities/Characters/Enemy/AIPath.tscn" id="3_ie7c8"]
+[ext_resource type="PackedScene" uid="uid://ctj8k33i2nq5o" path="res://Power-ups/Guns/Bullet/Bullet.tscn" id="2_oscur"]
+[ext_resource type="PackedScene" uid="uid://cfr0yen6c8pk" path="res://Entities/Characters/Enemy/MovementPatterns/FollowPattern.tscn" id="4_wl4n3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
 size = Vector2(106, 98)
 
 [node name="Rushing_enemy" type="CharacterBody2D"]
 script = ExtResource("1_2o63d")
+difficulty = 1
+bullet_path = ExtResource("2_oscur")
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -26,4 +29,4 @@ texture = ExtResource("1_0bhy7")
 
 [node name="Path" type="Node2D" parent="Components"]
 
-[node name="AIPath" parent="Components/Path" instance=ExtResource("3_ie7c8")]
+[node name="FollowPattern" parent="Components/Path" instance=ExtResource("4_wl4n3")]
