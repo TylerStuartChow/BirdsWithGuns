@@ -16,6 +16,11 @@ var current_destination: int
 
 var path_wait: float
 var is_waiting: bool
+
+const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
+var fire_rate: float = 0.7
+var fire_timer: float = 0.0
+var facing_direction = Vector2.LEFT
 var timer_for_wait: int = 0
 
 var player = null
@@ -39,6 +44,27 @@ func _ready() -> void:
 			paths.append(pos)
 	
 	current_destination = 0
+		
+	add_to_group("enemies")
+
+
+#This allows for an enemy to follow the height of the player
+func follow(delta: float) -> void:
+	if abs(player.position.y-position.y) > 40:
+			position.y = lerp(position.y, player.position.y, follow_speed * delta/100)
+
+
+func rush(delta: float) -> void:
+	var rush_speed = 10
+	if timer > linger:
+		var collision = move_and_collide(Vector2(-rush_speed,0))
+		if collision:
+			print("collision")
+			Die()
+			player.health-=10
+			print(player.health)
+	timer += delta
+	
 
 
 #This allows for an enemy to follow the height of the player
@@ -77,6 +103,12 @@ func _physics_process(delta: float) -> void:
 			shoot()
 			follow_path(delta)
 	
+	follow_path(delta)
+	
+	fire_timer -= delta
+	if fire_timer <= 0:
+		shoot()
+		fire_timer = fire_rate
 
 #The enemy will move towards the current path is on the list of paths.
 #When it arrives to the current path it will wait there for how many 
@@ -107,6 +139,18 @@ func follow_path(delta: float):
 
 func shoot():
 	pass
+
+func shoot():
+	var bullet = bullet_path.instantiate()
+	
+	var bullet_offset = facing_direction * 50
+	bullet.position = global_position
+	
+	bullet.direction = Vector2.RIGHT
+	bullet.top_level = true
+	bullet.zdex = z_index - 1
+	
+	get_tree().current_scene.add_child(bullet)
 
 func move(delta: float):
 	position = position.move_toward(paths[current_destination].position, move_speed * delta)
