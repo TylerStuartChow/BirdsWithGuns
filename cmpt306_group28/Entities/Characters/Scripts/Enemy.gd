@@ -22,7 +22,7 @@ var player = null
 var follow_speed = 100
 var timer = 0
 var linger = 3
-var move_speed = 20
+var move_speed = 100
 
 
 func _ready() -> void:
@@ -109,11 +109,8 @@ func shoot():
 	pass
 
 func move(delta: float):
-	#pass
-	#position = lerp(position, paths[current_destination].position, move_speed*delta)
-	#position = position.slide(paths[current_destination].position)
-	#position.move_toward(paths[current_destination].position, 50)
-	position = paths[current_destination].position
+	position = position.move_toward(paths[current_destination].position, move_speed * delta)
+	#position = paths[current_destination].position
 
 
 func Die():
