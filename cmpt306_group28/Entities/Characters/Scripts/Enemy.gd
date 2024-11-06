@@ -11,14 +11,14 @@ class_name Enemy
 #const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
 @export var bullet_path: PackedScene #does the same thing as the commented code above.
 
-var pathing = preload("res://Entities/Characters/Enemy/MovementPatterns/AIPath.tscn")
-var paths: Array[AIPath]
+#var pathing = preload("res://Entities/Characters/Enemy/MovementPatterns/AIPath.tscn")
+#var paths: Array[AIPath]
+var pattern: AIPath
 
 var dead: bool = false
 var DIFFICULTY = 0
 
 var current_destination: int
-
 var path_wait: float
 var is_waiting: bool
 
@@ -34,6 +34,7 @@ var player: Player = null
 #var linger = 3
 var move_speed = 100
 #var rush_speed = 10
+var is_rushing: bool
 
 
 func _ready() -> void:
@@ -45,9 +46,13 @@ func _ready() -> void:
 		cur_weapon = gun_node.get_child(0)
 	
 	#This sets up the enemy's movement path. It makes a list of points that the enemy will visit.
-	for pos in $Components/Path.get_children():
-		if pos is AIPath:
-			paths.append(pos)
+	#for pos in $Components/Path.get_children():
+		#if pos is AIPath:
+			#paths.append(pos)
+	
+	if $Components/Path.get_child_count() > 0:
+		pattern = $Components/Path.get_child(0)
+		pattern.position = position
 	
 	current_destination = 0
 		
@@ -71,6 +76,11 @@ func _ready() -> void:
 			#print(player.health)
 	#timer += delta
 
+func rush(rush_speed: float):
+	var collision = move_and_collide(Vector2(-rush_speed,0))
+	if collision:
+		collide()
+
 func _physics_process(delta: float) -> void:
 	#var enemy_type = self.name
 	#if player:
@@ -89,7 +99,10 @@ func _physics_process(delta: float) -> void:
 			#shoot()
 			#follow_path(delta)
 	
-	follow_path(delta)
+	if pattern.is_rushing:
+		rush(pattern.rush_speed)
+	else:
+		move(delta)
 	
 	fire_timer -= delta
 	if fire_timer <= 0:
@@ -101,25 +114,25 @@ func _physics_process(delta: float) -> void:
 #seconds that AIpath's wait time is (It can be set in the editor)
 #After that time is up then it moves to the next path
 
-func follow_path(delta: float):
+#func follow_path(delta: float):
+	#Each different AIPath can have some wait time before moving onto the next AIPath
+	#I think for the most part there won't be a wait time.
 	
-	if is_waiting:
-		path_wait -= delta
-		if path_wait <= 0:
-			is_waiting = false
-	
-	else:
-		if global_position != paths[current_destination].position:
-			move(delta)
-		else:
-			path_wait = paths[current_destination].wait_time
-			is_waiting = true
-			current_destination += 1
-			
-			#if the enemy reaches the end of its path, then it dies.
-			#Not sure if this is what we want, but it can be changed later.
-			if current_destination > paths.size() - 1:
-				current_destination = 0
+	#if is_waiting:
+		#path_wait -= delta
+		#if path_wait <= 0:
+			#is_waiting = false
+	#
+	#else:
+		#if global_position != paths[current_destination].position:
+			#move(delta)
+		#else:
+			#path_wait = paths[current_destination].wait_time
+			#is_waiting = true
+			#current_destination += 1
+			#
+			#if current_destination > paths.size() - 1:
+				#current_destination = 0
 
 
 
@@ -135,9 +148,15 @@ func shoot():
 	get_tree().current_scene.add_child(bullet)
 
 func move(delta: float):
-	position = position.move_toward(paths[current_destination].position, move_speed * delta)
-	#position = paths[current_destination].position
+	#position = position.move_toward(paths[current_destination].position, move_speed * delta)
+	position = position.move_toward(pattern.position, move_speed * delta)
+	#pass
 
+func collide():
+	print("collision")
+	Die()
+	player.health-=10
+	print(player.health)
 
 func Die():
 	queue_free()

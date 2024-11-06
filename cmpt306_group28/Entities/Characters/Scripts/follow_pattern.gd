@@ -6,5 +6,6 @@ extends AIPath
 var player: Player
 
 func _physics_process(delta: float) -> void:
-	if player != null and abs(player.position.y-position.y) > max_y_difference:
-		position.y = lerp(position.y, player.position.y, follow_speed * delta/100)
+	if player != null:
+		if abs(player.position.y-position.y) > max_y_difference:
+				position.y = lerp(position.y, player.position.y, follow_speed * delta/100)

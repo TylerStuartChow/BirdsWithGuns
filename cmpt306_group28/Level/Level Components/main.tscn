@@ -9,6 +9,10 @@
 
 [node name="Main" type="Node2D"]
 
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" parent="UI" instance=ExtResource("5_btkl1")]
+
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
 position = Vector2(115, 348)
 
