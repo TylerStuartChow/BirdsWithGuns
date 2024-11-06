@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcveqwyqyodv4"]
+
+[ext_resource type="Script" path="res://Entities/Characters/Scripts/ai_path.gd" id="1_ya4k1"]
+
+[node name="AIPath" type="Marker2D"]
+position = Vector2(-3, -3)
+script = ExtResource("1_ya4k1")

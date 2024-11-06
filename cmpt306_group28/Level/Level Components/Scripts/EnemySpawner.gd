@@ -19,8 +19,8 @@ extends Node2D
 @export var MIN_ENEMY_SPAWN_TIME: float # minimum time until the next enemy is allowed to spawn
 @export var gruntEnemy: PackedScene #TODO: decide what enemy will be the grunt
 
-var score = 0.0 #TODO: temporary variable until the score system is set up
-var waveStartTime = 5.0
+#var score = 0.0 #TODO: temporary variable until the score system is set up
+var waveStartTime = 5.0 
 
  # array of all the types of regular enemies that can spawn
 #@export var enemyArray: Array[Enemy] = [] 
@@ -31,7 +31,7 @@ var waveStartTime = 5.0
 
 var enemyWave = []
 var prevEnemySpawnTime = 0.0 # the time when the previous enemy was spawned, used to prevent too many enemies from spawning at the same time
-
+var time = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	var time = Time.get_unix_time_from_system()
+	time += delta
 	
 	# create new wave of enemies
 	if (time >= waveStartTime + waveDuration):
@@ -66,7 +66,7 @@ func CreateEnemyWave() -> void:
 	enemyWave.clear() #just to be certain
 	
 	# TODO: set this when score singleton is set up
-	#score = GetScore()
+	var score = Gamemanager.score
 	var difficulty = 0.0
 	var iterations = 0 # to prevent any potential infinite loops
 	
@@ -80,7 +80,6 @@ func CreateEnemyWave() -> void:
 			var spawnTime = randf_range(waveStartTime, waveStartTime + waveDuration)
 			enemyWave.append([spawnTime, enemyScene])
 			
-
 			difficulty += enemy.difficulty
 		
 		iterations += 1
