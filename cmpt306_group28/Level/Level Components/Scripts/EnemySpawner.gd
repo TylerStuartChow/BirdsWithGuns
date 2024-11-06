@@ -53,13 +53,11 @@ func _physics_process(delta: float) -> void:
 	# spawning enemies
 	if (!enemyWave.is_empty() and time > enemyWave[0][0] and time >= prevEnemySpawnTime + MIN_ENEMY_SPAWN_TIME):
 		var tempEnemy = enemyWave.pop_front()
-		prevEnemySpawnTime = time
-		#print(tempEnemy[1].name)
 		var newEnemy = tempEnemy[1].instantiate()
+		prevEnemySpawnTime = time
 		
 		var screenEdge = get_viewport_rect().size
 		newEnemy.position = Vector2(screenEdge.x, randf_range(10, screenEdge.y - 10))
-		#newEnemy.position = Vector2(0, 0)
 		
 		get_parent().add_child(newEnemy)
 		
