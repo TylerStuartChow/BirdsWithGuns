@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cs8bgjj14cdsr"]
+
+[ext_resource type="Script" path="res://Entities/Characters/Scripts/ai_path.gd" id="1_lvhet"]
+[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="2_q10ha"]
+
+[node name="AIPath" type="Marker2D"]
+position = Vector2(-3, -3)
+gizmo_extents = 100.0
+script = ExtResource("1_lvhet")
+
+[node name="Debug Icon" type="Sprite2D" parent="."]
+modulate = Color(0.348949, 0.725829, 0.25518, 1)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_q10ha")

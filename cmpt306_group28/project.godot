@@ -15,6 +15,10 @@ run/main_scene="res://Level/Level Components/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/icon="res://Assets/Visual/icon.svg"
 
+[autoload]
+
+Gamemanager="*res://Level/Singletons/GAMEMANAGER.gd"
+
 [input]
 
 Jump={

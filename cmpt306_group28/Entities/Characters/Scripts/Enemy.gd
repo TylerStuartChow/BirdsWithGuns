@@ -6,40 +6,45 @@ class_name Enemy
 
 @onready var gun_node = $Components/Guns
 
-var pathing = preload("res://Entities/Characters/Enemy/AIPath.tscn")
+#------Whenever you create a new enemy. Set these values to something in the inspector, not in this script.------
+@export var difficulty: int
+#const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
+@export var bullet_path: PackedScene #does the same thing as the commented code above.
+
+var pathing = preload("res://Entities/Characters/Enemy/MovementPatterns/AIPath.tscn")
 var paths: Array[AIPath]
 
 var dead: bool = false
 var DIFFICULTY = 0
-@export var difficulty: int
 
 var current_destination: int
 
 var path_wait: float
 var is_waiting: bool
 
-const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
+
 var fire_rate: float = 0.7
 var fire_timer: float = 0.0
 var facing_direction = Vector2.LEFT
 var timer_for_wait: int = 0
 
-var player = null
-var follow_speed = 100
-var timer = 0
-var linger = 3
+var player: Player = null
+#var follow_speed = 100
+#var timer = 0
+#var linger = 3
 var move_speed = 100
+#var rush_speed = 10
 
 
 func _ready() -> void:
-	player = get_parent().get_node("Player")
+	#Gets the reference of the player from the GameManager Singleton
+	player = Gamemanager.player
 	
 	if gun_node.get_child_count() > 0:
 		#sets the current weapon to the child of gun_node.
 		cur_weapon = gun_node.get_child(0)
 	
 	#This sets up the enemy's movement path. It makes a list of points that the enemy will visit.
-	
 	for pos in $Components/Path.get_children():
 		if pos is AIPath:
 			paths.append(pos)
@@ -50,42 +55,39 @@ func _ready() -> void:
 
 
 #This allows for an enemy to follow the height of the player
-func follow(delta: float) -> void:
-	if abs(player.position.y-position.y) > 40:
-			position.y = lerp(position.y, player.position.y, follow_speed * delta/100)
+#func follow(delta: float) -> void:
+	#if abs(player.position.y-position.y) > 40:
+			#position.y = lerp(position.y, player.position.y, follow_speed * delta/100)
 
 
-func rush(delta: float) -> void:
-	var rush_speed = 10
-	if timer > linger:
-		var collision = move_and_collide(Vector2(-rush_speed,0))
-		if collision:
-			print("collision")
-			Die()
-			player.health-=10
-			print(player.health)
-	timer += delta
-	
-
-	
+#func rush(delta: float) -> void:
+	#var rush_speed = 10
+	#if timer > linger:
+		#var collision = move_and_collide(Vector2(-rush_speed,0))
+		#if collision:
+			#print("collision")
+			#Die()
+			#player.health-=10
+			#print(player.health)
+	#timer += delta
 
 func _physics_process(delta: float) -> void:
-	var enemy_type = self.name
-	if player:
-		if (enemy_type == "Rushing_enemy"):
-			DIFFICULTY = 1
-			follow(delta)
-			rush(delta)
-		if (enemy_type == "Shooting_enemy"):
-			DIFFICULTY = 2
-			
-			var pos = pathing.instantiate()
-			$Components/Path.add_child(pos)
-			for i in $Components/Path.get_children():
-				if i is AIPath:
-					paths.append(i)
-			shoot()
-			follow_path(delta)
+	#var enemy_type = self.name
+	#if player:
+		#if (enemy_type == "Rushing_enemy"):
+			#DIFFICULTY = 1
+			#follow(delta)
+			#rush(delta)
+		#if (enemy_type == "Shooting_enemy"):
+			#DIFFICULTY = 2
+			#
+			#var pos = pathing.instantiate()
+			#$Components/Path.add_child(pos)
+			#for i in $Components/Path.get_children():
+				#if i is AIPath:
+					#paths.append(i)
+			#shoot()
+			#follow_path(delta)
 	
 	follow_path(delta)
 	
@@ -116,8 +118,8 @@ func follow_path(delta: float):
 			
 			#if the enemy reaches the end of its path, then it dies.
 			#Not sure if this is what we want, but it can be changed later.
-			if current_destination > paths.size():
-				Die()
+			if current_destination > paths.size() - 1:
+				current_destination = 0
 
 
 
@@ -128,7 +130,6 @@ func shoot():
 	bullet.position = global_position
 	
 	bullet.direction = Vector2.RIGHT
-	bullet.top_level = true
 	bullet.zdex = z_index - 1
 	
 	get_tree().current_scene.add_child(bullet)

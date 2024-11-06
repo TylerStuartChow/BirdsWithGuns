@@ -13,17 +13,13 @@ position = Vector2(115, 348)
 
 [node name="Rushing_enemy" parent="." instance=ExtResource("3_w6he5")]
 position = Vector2(1048, 171)
-difficulty = 1
 
-[node name="Shooting_enemy" parent="." instance=ExtResource("3_w6he5")]
-position = Vector2(1064, 508)
-difficulty = 2
+[node name="Shooting_enemy" parent="." instance=ExtResource("3_cbyl4")]
 
-[node name="Spawner" type="Node2D" parent="."]
+[node name="Spawner" type="Node2D" parent="." node_paths=PackedStringArray("enemyArray")]
 script = ExtResource("3_7ba2e")
-waveDuration = 10.0
-MAX_WAVE_CREATION_ITERATIONS = 20
-MAX_ADDITIONAL_GRUNTS = 10
-MIN_ENEMY_SPAWN_TIME = 0.5
-gruntEnemy = ExtResource("5_p7kep")
-enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("4_vtefj")])
+enemyArray = [NodePath("../Rushing_enemy"), null]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" parent="CanvasLayer" instance=ExtResource("5_btkl1")]

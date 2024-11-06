@@ -3,12 +3,13 @@
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/score_label.gd" id="1_uvnpt"]
 
 [node name="ScoreLabel" type="Label"]
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.034
-offset_left = 536.0
-offset_top = -1.0
-offset_right = -500.0
-offset_bottom = -0.0320015
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 23.0
+grow_horizontal = 2
 text = "Score:"
+horizontal_alignment = 1
 script = ExtResource("1_uvnpt")
