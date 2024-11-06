@@ -13,7 +13,7 @@ extends Node
 """
 
 
-#TODO:set these values
+
 @export var waveDuration: float
 @export var MAX_WAVE_CREATION_ITERATIONS: int
 @export var MAX_ADDITIONAL_GRUNTS: int # max number of grunts to spawn if wave creation timed out before reaching the right difficulty
