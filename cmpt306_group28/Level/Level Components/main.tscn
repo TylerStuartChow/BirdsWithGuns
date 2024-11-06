@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=6 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/EnemySpawner.gd" id="3_7ba2e"]
-[ext_resource type="PackedScene" uid="uid://bgti1xp7jiyqb" path="res://Entities/Characters/Enemy/Template_Enemy.tscn" id="3_w6he5"]
+[ext_resource type="PackedScene" uid="uid://bsv7tj3hjkayy" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_cbyl4"]
+[ext_resource type="PackedScene" uid="uid://bgti1xp7jiyqb" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="3_w6he5"]
+[ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
 
 [node name="Main" type="Node2D"]
 
@@ -11,13 +13,13 @@ position = Vector2(115, 348)
 
 [node name="Rushing_enemy" parent="." instance=ExtResource("3_w6he5")]
 position = Vector2(1048, 171)
-difficulty = 1
 
-[node name="Shooting_enemy" parent="." instance=ExtResource("3_w6he5")]
-position = Vector2(1064, 508)
-difficulty = 2
+[node name="Shooting_enemy" parent="." instance=ExtResource("3_cbyl4")]
 
-[node name="Spawner" type="Node2D" parent="." node_paths=PackedStringArray("gruntEnemy", "enemyArray")]
+[node name="Spawner" type="Node2D" parent="." node_paths=PackedStringArray("enemyArray")]
 script = ExtResource("3_7ba2e")
-gruntEnemy = NodePath("../Shooting_enemy")
-enemyArray = [NodePath("../Rushing_enemy"), NodePath("../Shooting_enemy")]
+enemyArray = [NodePath("../Rushing_enemy"), null]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" parent="CanvasLayer" instance=ExtResource("5_btkl1")]

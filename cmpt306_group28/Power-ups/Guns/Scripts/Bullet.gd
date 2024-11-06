@@ -1,4 +1,5 @@
 extends Area2D
+class_name Bullet
 
 @export var speed: float = 1000.0
 @export var direction: Vector2 = Vector2.RIGHT
@@ -6,6 +7,7 @@ var zdex: int
 signal hit_enemy
 
 func _ready() -> void:
+	top_level = true
 	z_index = zdex
 
 func _physics_process(delta: float):
