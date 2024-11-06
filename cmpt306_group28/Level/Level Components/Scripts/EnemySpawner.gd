@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 
 #TODO: list of things that need to be completed and edited before it will work
 """
@@ -13,18 +13,18 @@ extends Node
 """
 
 
-#TODO:set these values
 @export var waveDuration: float
 @export var MAX_WAVE_CREATION_ITERATIONS: int
 @export var MAX_ADDITIONAL_GRUNTS: int # max number of grunts to spawn if wave creation timed out before reaching the right difficulty
-@export var MIN_ENEMY_SPAWN_TIME: int # minimum time until the next enemy is allowed to spawn
-@export var gruntEnemy: Enemy #TODO: decide what enemy will be the grunt
+@export var MIN_ENEMY_SPAWN_TIME: float # minimum time until the next enemy is allowed to spawn
+@export var gruntEnemy: PackedScene #TODO: decide what enemy will be the grunt
 
 var score = 0.0 #TODO: temporary variable until the score system is set up
 var waveStartTime = 5.0
 
  # array of all the types of regular enemies that can spawn
-@export var enemyArray: Array[Enemy] = [] 
+#@export var enemyArray: Array[Enemy] = [] 
+@export var enemyArray: Array[PackedScene] = [] 
 
 
 
@@ -34,9 +34,7 @@ var prevEnemySpawnTime = 0.0 # the time when the previous enemy was spawned, use
 
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	print(enemyArray[1].difficulty)
-	
+func _ready() -> void:	
 	CreateEnemyWave()
 
 
@@ -56,8 +54,15 @@ func _physics_process(delta: float) -> void:
 	if (!enemyWave.is_empty() and time > enemyWave[0][0] and time >= prevEnemySpawnTime + MIN_ENEMY_SPAWN_TIME):
 		var tempEnemy = enemyWave.pop_front()
 		prevEnemySpawnTime = time
+		#print(tempEnemy[1].name)
+		var newEnemy = tempEnemy[1].instantiate()
 		
-		#TODO: create instance of whatever enemy was selected
+		var screenEdge = get_viewport_rect().size
+		newEnemy.position = Vector2(screenEdge.x, randf_range(10, screenEdge.y - 10))
+		#newEnemy.position = Vector2(0, 0)
+		
+		get_parent().add_child(newEnemy)
+		
 
 func CreateEnemyWave() -> void:
 	enemyWave.clear() #just to be certain
@@ -68,27 +73,27 @@ func CreateEnemyWave() -> void:
 	var iterations = 0 # to prevent any potential infinite loops
 	
 	while (difficulty < score and iterations <= MAX_WAVE_CREATION_ITERATIONS):
-		var enemy = enemyArray.pick_random()
+		var enemyScene = enemyArray.pick_random()
+		var enemy = enemyScene.instantiate()
 		
 		# check if enemy is too strong before adding it to the wave
-		#TODO: update when enemies have a difficulty value
-		#if (enemy.difficulty + difficulty <= score):
-		if (true): # TODO: replace with the above if when ready
+		if (enemy.difficulty + difficulty <= score):
+		#if (true): # TODO: replace with the above if when ready
 			var spawnTime = randf_range(waveStartTime, waveStartTime + waveDuration)
-			enemyWave.append([spawnTime, enemy])
+			enemyWave.append([spawnTime, enemyScene])
 			
-			#TODO: update when enemies have a difficlty value
-			#difficulty += enemy.difficulty
+
+			difficulty += enemy.difficulty
 		
 		iterations += 1
 	
 	# to set base difficulty before it begins ramping up
 	#TODO: set base difficulty threshold and difficulty
 	if (score <= 6): 
-		for num in range(3): #TODO: set amount
+		for num in range(3):
 			var spawnTime = randf_range(waveStartTime, waveStartTime + waveDuration)
-			var enemy = gruntEnemy
-			enemyWave.append([spawnTime, enemy])
+			var enemyScene = gruntEnemy
+			enemyWave.append([spawnTime, enemyScene])
 		
 		difficulty = 6.0 # to prevent filling the wave with additional grunts
 	
@@ -100,11 +105,11 @@ func CreateEnemyWave() -> void:
 			break
 		
 		var spawnTime = randf_range(waveStartTime, waveStartTime + waveDuration)
-		var enemy = gruntEnemy
-		enemyWave.append([spawnTime, enemy])
+		var enemyScene = gruntEnemy
+		var enemy = enemyScene.instantiate()
+		enemyWave.append([spawnTime, enemyScene])
 		
-		#TODO: set when I can access enemy difficulty value
-		#difficulty += enemy.difficulty
+		difficulty += enemy.difficulty
 	
 	enemyWave.sort()
 		
