@@ -33,7 +33,7 @@ var player: Player = null
 #var timer = 0
 #var linger = 3
 var move_speed = 100
-var rush_speed = 10
+#var rush_speed = 10
 var is_rushing: bool
 
 
@@ -49,6 +49,7 @@ func _ready() -> void:
 	#for pos in $Components/Path.get_children():
 		#if pos is AIPath:
 			#paths.append(pos)
+	
 	if $Components/Path.get_child_count() > 0:
 		pattern = $Components/Path.get_child(0)
 		pattern.position = position
@@ -75,8 +76,10 @@ func _ready() -> void:
 			#print(player.health)
 	#timer += delta
 
-func rush() -> Vector2:
-	return Vector2(-rush_speed * move_speed,0)
+func rush(rush_speed: float):
+	var collision = move_and_collide(Vector2(-rush_speed,0))
+	if collision:
+		collide()
 
 func _physics_process(delta: float) -> void:
 	#var enemy_type = self.name
@@ -96,7 +99,10 @@ func _physics_process(delta: float) -> void:
 			#shoot()
 			#follow_path(delta)
 	
-	follow_path(delta)
+	if pattern.is_rushing:
+		rush(pattern.rush_speed)
+	else:
+		move(delta)
 	
 	fire_timer -= delta
 	if fire_timer <= 0:
@@ -108,7 +114,7 @@ func _physics_process(delta: float) -> void:
 #seconds that AIpath's wait time is (It can be set in the editor)
 #After that time is up then it moves to the next path
 
-func follow_path(delta: float):
+#func follow_path(delta: float):
 	#Each different AIPath can have some wait time before moving onto the next AIPath
 	#I think for the most part there won't be a wait time.
 	
@@ -127,19 +133,6 @@ func follow_path(delta: float):
 			#
 			#if current_destination > paths.size() - 1:
 				#current_destination = 0
-	var new_vel
-	if pattern.is_rushing:
-		new_vel = rush()
-	else:
-		var direction = position.direction_to(pattern.position)
-		if direction:
-			new_vel = Vector2(direction.x * rush_speed, direction.y) * move_speed
-		else:
-			new_vel = Vector2.ZERO
-	
-	var collision = move_and_collide(new_vel * delta)
-	if collision:
-		collide()
 
 
 
@@ -154,8 +147,9 @@ func shoot():
 	
 	get_tree().current_scene.add_child(bullet)
 
-#func move(delta: float):
+func move(delta: float):
 	#position = position.move_toward(paths[current_destination].position, move_speed * delta)
+	position = position.move_toward(pattern.position, move_speed * delta)
 	#pass
 
 func collide():

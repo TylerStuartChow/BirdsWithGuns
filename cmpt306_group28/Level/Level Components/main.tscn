@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/EnemySpawner.gd" id="3_7ba2e"]
 [ext_resource type="PackedScene" uid="uid://bsv7tj3hjkayy" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_cbyl4"]
-[ext_resource type="PackedScene" uid="uid://bgti1xp7jiyqb" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="3_w6he5"]
+[ext_resource type="PackedScene" uid="uid://bgti1xp7jiyqb" path="res://Entities/Characters/Enemy/Template_Enemy.tscn" id="3_w6he5"]
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
 
 [node name="Main" type="Node2D"]

@@ -8,6 +8,7 @@ class_name AIPath
 #@export var min_y: float = 0.0
 #@export var max_y: float = 600.0
 var is_rushing: bool = false
+var rush_speed: float = 10
 
 
 func _ready() -> void:
