@@ -5,19 +5,24 @@ class_name Enemy
 #-cur_weapon
 
 @onready var gun_node = $Components/Guns
+
+var pathing = preload("res://Entities/Characters/Enemy/AIPath.tscn")
 var paths: Array[AIPath]
 
+var dead: bool = false
 var DIFFICULTY = 0
 
-var current_destination: int = 2
+var current_destination: int
 
 var path_wait: float
 var is_waiting: bool
+var timer_for_wait: int = 0
 
 var player = null
 var follow_speed = 100
 var timer = 0
 var linger = 3
+var move_speed = 20
 
 
 func _ready() -> void:
@@ -28,6 +33,7 @@ func _ready() -> void:
 		cur_weapon = gun_node.get_child(0)
 	
 	#This sets up the enemy's movement path. It makes a list of points that the enemy will visit.
+	
 	for pos in $Components/Path.get_children():
 		if pos is AIPath:
 			paths.append(pos)
@@ -62,6 +68,12 @@ func _physics_process(delta: float) -> void:
 			rush(delta)
 		if (enemy_type == "Shooting_enemy"):
 			DIFFICULTY = 2
+			
+			var pos = pathing.instantiate()
+			$Components/Path.add_child(pos)
+			for i in $Components/Path.get_children():
+				if i is AIPath:
+					paths.append(i)
 			shoot()
 			follow_path(delta)
 	
@@ -72,6 +84,7 @@ func _physics_process(delta: float) -> void:
 #After that time is up then it moves to the next path
 
 func follow_path(delta: float):
+	
 	if is_waiting:
 		path_wait -= delta
 		if path_wait <= 0:
@@ -79,7 +92,7 @@ func follow_path(delta: float):
 	
 	else:
 		if global_position != paths[current_destination].position:
-			move()
+			move(delta)
 		else:
 			path_wait = paths[current_destination].wait_time
 			is_waiting = true
@@ -90,12 +103,18 @@ func follow_path(delta: float):
 			if current_destination > paths.size():
 				Die()
 
+
+
 func shoot():
 	pass
 
-func move():
+func move(delta: float):
 	#pass
+	#position = lerp(position, paths[current_destination].position, move_speed*delta)
+	#position = position.slide(paths[current_destination].position)
+	#position.move_toward(paths[current_destination].position, 50)
 	position = paths[current_destination].position
+
 
 func Die():
 	queue_free()
