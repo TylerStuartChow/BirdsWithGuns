@@ -150,7 +150,7 @@ func shoot():
 	if bullet._on_body_entered(player):
 		hit_player()
 	get_tree().current_scene.add_child(bullet)
-	
+
 
 func move(delta: float):
 	#position = position.move_toward(paths[current_destination].position, move_speed * delta)
@@ -160,7 +160,7 @@ func move(delta: float):
 func hit_player():
 	print("collision")
 	Die()
-	player.health-=10
+	player.health-=30
 	print(player.health)
 
 func Die():

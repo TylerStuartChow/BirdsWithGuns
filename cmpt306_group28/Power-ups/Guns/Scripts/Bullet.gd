@@ -26,3 +26,7 @@ func _on_body_entered(body):
 	if body.is_in_group("enemies"):
 		emit_signal("hit_enemy", body)
 		queue_free()  # Remove the bullet
+	if body == get_node("Player"):
+		body.health-=30
+		queue_free()
+		
