@@ -33,6 +33,8 @@ func _ready() -> void:
 		cur_weapon = gun_node.get_child(0)
 
 func _physics_process(delta: float) -> void:
+	if health <=0:
+		Die()
 	if !is_floating:
 		velocity.y += GRAVITY
 		

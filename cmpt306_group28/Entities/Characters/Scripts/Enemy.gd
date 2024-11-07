@@ -80,6 +80,8 @@ func rush(rush_speed: float):
 	var collision = move_and_collide(Vector2(-rush_speed,0))
 	if collision:
 		hit_player()
+	elif is_off_screen():
+		Die()
 
 func _physics_process(delta: float) -> void:
 	#var enemy_type = self.name
@@ -137,7 +139,9 @@ func _physics_process(delta: float) -> void:
 			#if current_destination > paths.size() - 1:
 				#current_destination = 0
 
-
+func is_off_screen() -> bool:
+	var viewport_rect = get_viewport_rect()
+	return !viewport_rect.has_point(global_position)
 
 func shoot():
 	var bullet = bullet_path.instantiate()
