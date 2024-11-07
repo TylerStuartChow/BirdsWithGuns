@@ -22,7 +22,6 @@ position = Vector2(1057, 474)
 position = Vector2(1050, 84)
 
 [node name="Spawner" type="Node2D" parent="."]
-visible = false
 script = ExtResource("3_7ba2e")
 waveDuration = 10.0
 MAX_WAVE_CREATION_ITERATIONS = 20
@@ -31,4 +30,17 @@ MIN_ENEMY_SPAWN_TIME = 0.5
 gruntEnemy = ExtResource("3_cbyl4")
 enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("3_cbyl4")])
 
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(578, 328)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.213377, 0.374174, 0.430941, 1)

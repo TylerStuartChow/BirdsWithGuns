@@ -12,6 +12,7 @@ size = Vector2(106, 98)
 script = ExtResource("1_2o63d")
 difficulty = 2
 bullet_path = ExtResource("2_ki6ib")
+is_shooting = true
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

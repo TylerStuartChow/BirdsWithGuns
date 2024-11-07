@@ -56,6 +56,8 @@ func _physics_process(delta: float) -> void:
 		var newEnemy = tempEnemy[1].instantiate()
 		prevEnemySpawnTime = time
 		
+		var viewport_size = get_viewport_rect().size
+		
 		var screenEdge = get_viewport_rect().size
 		newEnemy.position = Vector2(screenEdge.x, randf_range(10, screenEdge.y - 10))
 		
