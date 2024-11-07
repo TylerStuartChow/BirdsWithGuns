@@ -104,10 +104,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		move(delta)
 	
-	fire_timer -= delta
-	if fire_timer <= 0:
-		shoot()
-		fire_timer = fire_rate
+	if self.name == "Shooting_enemy":
+		fire_timer -= delta
+		if fire_timer <= 0:
+			shoot()
+			fire_timer = fire_rate
 
 #The enemy will move towards the current path is on the list of paths.
 #When it arrives to the current path it will wait there for how many 
@@ -142,7 +143,7 @@ func shoot():
 	var bullet_offset = facing_direction * 50
 	bullet.position = global_position
 	
-	bullet.direction = Vector2.RIGHT
+	bullet.direction = -Vector2.RIGHT
 	bullet.zdex = z_index - 1
 	
 	get_tree().current_scene.add_child(bullet)
