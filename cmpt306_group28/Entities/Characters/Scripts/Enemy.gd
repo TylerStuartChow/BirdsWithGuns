@@ -79,7 +79,7 @@ func _ready() -> void:
 func rush(rush_speed: float):
 	var collision = move_and_collide(Vector2(-rush_speed,0))
 	if collision:
-		collide()
+		hit_player()
 
 func _physics_process(delta: float) -> void:
 	#var enemy_type = self.name
@@ -104,10 +104,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		move(delta)
 	
-	fire_timer -= delta
-	if fire_timer <= 0:
-		shoot()
-		fire_timer = fire_rate
+	
+	
+	if self.name == "Shooting_enemy":
+		fire_timer -= delta
+		if fire_timer <= 0:
+			shoot()
+			fire_timer = fire_rate
 
 #The enemy will move towards the current path is on the list of paths.
 #When it arrives to the current path it will wait there for how many 
@@ -142,20 +145,22 @@ func shoot():
 	var bullet_offset = facing_direction * 50
 	bullet.position = global_position
 	
-	bullet.direction = Vector2.RIGHT
+	bullet.direction = -Vector2.RIGHT
 	bullet.zdex = z_index - 1
-	
+	if bullet._on_body_entered(player):
+		hit_player()
 	get_tree().current_scene.add_child(bullet)
+
 
 func move(delta: float):
 	#position = position.move_toward(paths[current_destination].position, move_speed * delta)
 	position = position.move_toward(pattern.position, move_speed * delta)
 	#pass
 
-func collide():
+func hit_player():
 	print("collision")
 	Die()
-	player.health-=10
+	player.health-=30
 	print(player.health)
 
 func Die():

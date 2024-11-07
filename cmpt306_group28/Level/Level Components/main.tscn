@@ -17,9 +17,10 @@
 position = Vector2(115, 348)
 
 [node name="Rushing_enemy" parent="." instance=ExtResource("3_w6he5")]
-position = Vector2(1048, 171)
+position = Vector2(1056, 183)
 
 [node name="Shooting_enemy" parent="." instance=ExtResource("3_cbyl4")]
+position = Vector2(1057, 474)
 
 [node name="Spawner" type="Node2D" parent="."]
 script = ExtResource("3_7ba2e")
