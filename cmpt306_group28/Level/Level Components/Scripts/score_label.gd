@@ -11,4 +11,4 @@ func _process(delta: float) -> void:
 
 func add_point(points: int = 1):
 	Gamemanager.score += points
-	text = "Score: " + str(Gamemanager.score)
+	text = "Score: " + str(Gamemanager.score) + "\nHP: " + str(Gamemanager.player.health)

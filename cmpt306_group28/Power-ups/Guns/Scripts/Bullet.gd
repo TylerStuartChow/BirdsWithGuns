@@ -6,7 +6,7 @@ class_name Bullet
 var zdex: int
 signal hit_enemy
 
-var timer_to_collide: float = 0.1
+var timer_to_collide: float = 0.05
 var ready_to_collide: bool = false
 
 func _ready() -> void:
@@ -38,6 +38,6 @@ func _on_body_entered(body):
 			emit_signal("hit_enemy", body)
 			queue_free()  # Remove the bullet
 		if body.is_in_group("player"):
-			body.health-=30
+			body.health-=1
 			queue_free()
 		

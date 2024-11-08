@@ -124,7 +124,7 @@ func move(delta: float):
 func hit_player():
 	print("collision")
 	Die()
-	player.health-=30
+	player.health-=1
 	print(player.health)
 
 func Die():
