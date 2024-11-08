@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 		var viewport_size = get_viewport_rect().size
 		
 		var screenEdge = get_viewport_rect().size
-		newEnemy.position = Vector2(screenEdge.x, randf_range(10, screenEdge.y - 10))
+		newEnemy.position = Vector2(screenEdge.x-30, randf_range(10, screenEdge.y - 10))
 		
 		get_parent().add_child(newEnemy)
 		

@@ -111,8 +111,7 @@ func shoot():
 	
 	bullet.direction = -Vector2.RIGHT
 	bullet.zdex = z_index - 1
-	if bullet.overlaps_area(player):
-		hit_player()
+	
 	get_tree().current_scene.add_child(bullet)
 
 
