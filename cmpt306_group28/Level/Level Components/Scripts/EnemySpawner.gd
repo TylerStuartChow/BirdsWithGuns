@@ -2,12 +2,7 @@ extends Node2D
 
 #TODO: list of things that need to be completed and edited before it will work
 """
-- setting the initial values + node to run on
-- access to an array of all regular enemies
 - a grunt enemy to spawn if the wave is not difficult enough before timing out
-- access to player score
-- access to an enemy's difficulty value
-- a way to spawn enemies
 - set up what the base difficulty should look like before difficulty increases
 
 """
@@ -19,15 +14,11 @@ extends Node2D
 @export var MIN_ENEMY_SPAWN_TIME: float # minimum time until the next enemy is allowed to spawn
 @export var gruntEnemy: PackedScene #TODO: decide what enemy will be the grunt
 
-#var score = 0.0 #TODO: temporary variable until the score system is set up
-var waveStartTime = 5.0 
-
  # array of all the types of regular enemies that can spawn
-#@export var enemyArray: Array[Enemy] = [] 
 @export var enemyArray: Array[PackedScene] = [] 
 
-
-
+#var score = 0.0 #TODO: temporary variable until the score system is set up
+var waveStartTime = 5.0 
 
 var enemyWave = []
 var prevEnemySpawnTime = 0.0 # the time when the previous enemy was spawned, used to prevent too many enemies from spawning at the same time
@@ -37,10 +28,6 @@ var time = 0.0
 func _ready() -> void:
 	CreateEnemyWave()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func _physics_process(delta: float) -> void:
 	time += delta
@@ -56,9 +43,6 @@ func _physics_process(delta: float) -> void:
 		var newEnemy = tempEnemy[1].instantiate()
 		prevEnemySpawnTime = time
 		
-		var viewport_size = get_viewport_rect().size
-		
-		#var screenEdge = get_viewport_rect().size
 		newEnemy.position = Vector2(1100, randf_range(10, 700))
 		
 		get_parent().add_child(newEnemy)
@@ -67,7 +51,6 @@ func _physics_process(delta: float) -> void:
 func CreateEnemyWave() -> void:
 	enemyWave.clear() #just to be certain
 	
-	# TODO: set this when score singleton is set up
 	var score = Gamemanager.score
 	var difficulty = 0.0
 	var iterations = 0 # to prevent any potential infinite loops
@@ -78,7 +61,6 @@ func CreateEnemyWave() -> void:
 		
 		# check if enemy is too strong before adding it to the wave
 		if (enemy.difficulty + difficulty <= score):
-		#if (true): # TODO: replace with the above if when ready
 			var spawnTime = randf_range(waveStartTime, waveStartTime + waveDuration)
 			enemyWave.append([spawnTime, enemyScene])
 			
@@ -87,8 +69,7 @@ func CreateEnemyWave() -> void:
 		iterations += 1
 	
 	# to set base difficulty before it begins ramping up
-	#TODO: set base difficulty threshold and difficulty
-	if (score <= 6): 
+	if (score <= 6): #TODO: set base difficulty threshold and difficulty
 		for num in range(3):
 			var spawnTime = randf_range(waveStartTime, waveStartTime + waveDuration)
 			var enemyScene = gruntEnemy
