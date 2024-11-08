@@ -23,11 +23,10 @@ func is_off_screen() -> bool:
 
 #function to signal when a bullet hits an enemy
 func _on_body_entered(body):
-	pass
-	#if body.is_in_group("enemies"):
-		#emit_signal("hit_enemy", body)
-		#queue_free()  # Remove the bullet
-	#if body == get_node("Player"):
+	if body.is_in_group("enemies"):
+		emit_signal("hit_enemy", body)
+		queue_free()  # Remove the bullet
+	#if body.is_in_group("player"):
 		#body.health-=30
 		#queue_free()
 		

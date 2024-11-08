@@ -111,7 +111,7 @@ func shoot():
 	
 	bullet.direction = -Vector2.RIGHT
 	bullet.zdex = z_index - 1
-	if bullet._on_body_entered(player):
+	if bullet.overlaps_area(player):
 		hit_player()
 	get_tree().current_scene.add_child(bullet)
 
@@ -120,6 +120,7 @@ func move(delta: float):
 	#position = position.move_toward(paths[current_destination].position, move_speed * delta)
 	position = position.move_toward(pattern.position, move_speed * delta)
 	#pass
+
 
 func hit_player():
 	print("collision")
