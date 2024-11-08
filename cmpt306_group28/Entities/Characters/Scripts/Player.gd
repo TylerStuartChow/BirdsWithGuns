@@ -100,4 +100,4 @@ func SpawnGuns(gun):
 #The Player-specific implementation of the Die() function.
 #TODO: Figure out what happens when a player dies.
 func Die():
-	pass
+	Gamemanager.game_over()

@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=7 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
+[ext_resource type="Script" path="res://Level/Level Components/Scripts/tutorial_and_end.gd" id="2_ubmy3"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/EnemySpawner.gd" id="3_7ba2e"]
 [ext_resource type="PackedScene" uid="uid://bsv7tj3hjkayy" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_cbyl4"]
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
@@ -8,9 +9,31 @@
 
 [node name="Main" type="Node2D"]
 
+[node name="tutorial_and_end" type="Label" parent="."]
+offset_left = 245.0
+offset_top = 311.0
+offset_right = 917.0
+offset_bottom = 395.0
+theme_override_font_sizes/font_size = 60
+text = "Press Space to start"
+horizontal_alignment = 1
+script = ExtResource("2_ubmy3")
+
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="ScoreLabel" parent="UI" instance=ExtResource("5_btkl1")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI"]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="UI/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.213377, 0.374174, 0.430941, 1)
 
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
 position = Vector2(115, 348)
@@ -32,15 +55,3 @@ enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("3_cbyl4")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(578, 328)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-layer = -1
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.213377, 0.374174, 0.430941, 1)

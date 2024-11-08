@@ -25,10 +25,6 @@ func _physics_process(delta: float):
 	if is_off_screen():
 		queue_free()
 	
-	#position += direction * speed * delta
-	
-	#if is_off_screen():
-		#queue_free()
 
 #function to remove the bullet once its off screen
 func is_off_screen() -> bool:
