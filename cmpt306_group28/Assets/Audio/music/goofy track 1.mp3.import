@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cg5intmly6h2h"
+path="res://.godot/imported/goofy track 1.mp3-c8f4f4cf71953fd184b9b4fa15686bce.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/music/goofy track 1.mp3"
+dest_files=["res://.godot/imported/goofy track 1.mp3-c8f4f4cf71953fd184b9b4fa15686bce.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

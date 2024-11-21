@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cfo0rune5gxc"
+path="res://.godot/imported/shotgun fire 2 (loud).wav-22de79faa810af2df4ead9e231bf7894.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/guns/shotgun fire 2 (loud).wav"
+dest_files=["res://.godot/imported/shotgun fire 2 (loud).wav-22de79faa810af2df4ead9e231bf7894.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

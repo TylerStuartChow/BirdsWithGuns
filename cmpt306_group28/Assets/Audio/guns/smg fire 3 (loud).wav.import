@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://citnyrvs26n8v"
+path="res://.godot/imported/smg fire 3 (loud).wav-e18e0de8fdc8d55148502da3f0992ffd.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/guns/smg fire 3 (loud).wav"
+dest_files=["res://.godot/imported/smg fire 3 (loud).wav-e18e0de8fdc8d55148502da3f0992ffd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0
