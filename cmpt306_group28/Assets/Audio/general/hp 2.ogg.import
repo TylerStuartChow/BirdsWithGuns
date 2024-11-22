@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://oni8xegrquhp"
+path="res://.godot/imported/hp 2.ogg-a86a03af0e751326dc099b5d315d83ee.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Audio/general/hp 2.ogg"
+dest_files=["res://.godot/imported/hp 2.ogg-a86a03af0e751326dc099b5d315d83ee.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

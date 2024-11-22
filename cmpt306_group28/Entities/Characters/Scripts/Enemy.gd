@@ -10,6 +10,7 @@ class_name Enemy
 @export var difficulty: int
 #const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
 @export var bullet_path: PackedScene #does the same thing as the commented code above.
+@export var is_shooting: bool
 
 #var pathing = preload("res://Entities/Characters/Enemy/MovementPatterns/AIPath.tscn")
 #var paths: Array[AIPath]
@@ -17,6 +18,7 @@ var pattern: AIPath
 
 var dead: bool = false
 var DIFFICULTY = 0
+
 
 var current_destination: int
 var path_wait: float
@@ -35,7 +37,6 @@ var player: Player = null
 var move_speed = 100
 #var rush_speed = 10
 var is_rushing: bool
-
 
 func _ready() -> void:
 	#Gets the reference of the player from the GameManager Singleton
@@ -79,62 +80,28 @@ func _ready() -> void:
 func rush(rush_speed: float):
 	var collision = move_and_collide(Vector2(-rush_speed,0))
 	if collision:
-		collide()
+		hit_player()
+	elif is_off_screen():
+		Die()
 
 func _physics_process(delta: float) -> void:
-	#var enemy_type = self.name
-	#if player:
-		#if (enemy_type == "Rushing_enemy"):
-			#DIFFICULTY = 1
-			#follow(delta)
-			#rush(delta)
-		#if (enemy_type == "Shooting_enemy"):
-			#DIFFICULTY = 2
-			#
-			#var pos = pathing.instantiate()
-			#$Components/Path.add_child(pos)
-			#for i in $Components/Path.get_children():
-				#if i is AIPath:
-					#paths.append(i)
-			#shoot()
-			#follow_path(delta)
 	
 	if pattern.is_rushing:
 		rush(pattern.rush_speed)
 	else:
 		move(delta)
 	
-	fire_timer -= delta
-	if fire_timer <= 0:
-		shoot()
-		fire_timer = fire_rate
-
-#The enemy will move towards the current path is on the list of paths.
-#When it arrives to the current path it will wait there for how many 
-#seconds that AIpath's wait time is (It can be set in the editor)
-#After that time is up then it moves to the next path
-
-#func follow_path(delta: float):
-	#Each different AIPath can have some wait time before moving onto the next AIPath
-	#I think for the most part there won't be a wait time.
 	
-	#if is_waiting:
-		#path_wait -= delta
-		#if path_wait <= 0:
-			#is_waiting = false
-	#
-	#else:
-		#if global_position != paths[current_destination].position:
-			#move(delta)
-		#else:
-			#path_wait = paths[current_destination].wait_time
-			#is_waiting = true
-			#current_destination += 1
-			#
-			#if current_destination > paths.size() - 1:
-				#current_destination = 0
+	
+	if is_shooting:
+		fire_timer -= delta
+		if fire_timer <= 0:
+			shoot()
+			fire_timer = fire_rate
 
-
+func is_off_screen() -> bool:
+	var viewport_rect = get_viewport_rect()
+	return !viewport_rect.has_point(global_position)
 
 func shoot():
 	var bullet = bullet_path.instantiate()
@@ -142,20 +109,22 @@ func shoot():
 	var bullet_offset = facing_direction * 50
 	bullet.position = global_position
 	
-	bullet.direction = Vector2.RIGHT
+	bullet.direction = -Vector2.RIGHT
 	bullet.zdex = z_index - 1
 	
 	get_tree().current_scene.add_child(bullet)
+
 
 func move(delta: float):
 	#position = position.move_toward(paths[current_destination].position, move_speed * delta)
 	position = position.move_toward(pattern.position, move_speed * delta)
 	#pass
 
-func collide():
+
+func hit_player():
 	print("collision")
 	Die()
-	player.health-=10
+	player.health-=1
 	print(player.health)
 
 func Die():

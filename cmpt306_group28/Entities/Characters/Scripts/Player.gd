@@ -31,8 +31,11 @@ func _ready() -> void:
 	is_floating = true
 	if gun_node.get_child_count() > 0:
 		cur_weapon = gun_node.get_child(0)
+	
 
 func _physics_process(delta: float) -> void:
+	if health <=0:
+		Die()
 	if !is_floating:
 		velocity.y += GRAVITY
 		
@@ -42,6 +45,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP
 			is_jumping = false
 	
+	off_screen()
 	
 	if Input.is_action_just_pressed("Jump"):
 		is_jumping = true
@@ -74,8 +78,9 @@ func shoot():
 	bullet.connect("hit_enemy", Callable(self, "_on_bullet_hit"))
 
 #signal that adds 1 to the score when a bullet hits an enemy
-func _on_bullet_hit():
+func _on_bullet_hit(enemy):
 	Gamemanager.score += 1
+	enemy.Die()
 
 #TODO: Add functionality for powerups.
 func SpawnPowerUps(powerup):
@@ -91,8 +96,13 @@ func SpawnGuns(gun):
 		for child in gun_node.get_children():
 			queue_free()
 
+func off_screen():
+	if position.y >= 750:
+		Die()
+	if position.y <=0:
+		position.y = 0
 
 #The Player-specific implementation of the Die() function.
 #TODO: Figure out what happens when a player dies.
 func Die():
-	pass
+	Gamemanager.game_over()

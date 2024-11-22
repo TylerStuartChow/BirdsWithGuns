@@ -2,7 +2,7 @@ extends AIPath
 
 @export var linger_time:float = 3
 @export var follow_speed: float = 100
-@export var max_y_difference: float = 80
+@export var max_y_difference: float = 30
 
 var timer: float = 0
 
