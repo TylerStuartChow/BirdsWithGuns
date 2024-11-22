@@ -9,6 +9,7 @@ signal hit_enemy
 func _ready() -> void:
 	top_level = true
 	z_index = zdex
+	body_entered.connect(_on_body_entered)
 
 func _physics_process(delta: float):
 	position += direction * speed * delta
@@ -24,5 +25,7 @@ func is_off_screen() -> bool:
 #function to signal when a bullet hits an enemy
 func _on_body_entered(body):
 	if body.is_in_group("enemies"):
-		emit_signal("hit_enemy", body)
+		if body is Enemy:
+			body.Die()
+		#emit_signal("hit_enemy", body)
 		queue_free()  # Remove the bullet
