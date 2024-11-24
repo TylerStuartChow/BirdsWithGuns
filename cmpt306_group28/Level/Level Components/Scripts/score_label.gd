@@ -2,6 +2,8 @@ extends Label
 
 var time_passed: float = 0.0
 
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	time_passed += delta
@@ -11,6 +13,8 @@ func _process(delta: float) -> void:
 		add_point(1)
 	
 	displayUI()
+	
+
 
 func add_point(points: int = 1):
 	Gamemanager.score += points

@@ -9,14 +9,16 @@ var is_game_started: bool = false
 var is_game_over: bool = false
 
 
-
 func _process(delta: float) -> void:
 	game_start()
+	
+	
 
 func game_start():
 	if is_game_started:
 		get_tree().paused=false
 	if !is_game_started:
+		score = 0
 		get_tree().paused=true
 
 func game_over():
