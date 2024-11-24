@@ -4,7 +4,7 @@ var time_passed: float = 0.0
 
 func _ready() -> void:
 	$HighScoreLabel.text = "High Score: " + str(Gamemanager.highScore)
-	
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
