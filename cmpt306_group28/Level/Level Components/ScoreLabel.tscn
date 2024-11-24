@@ -1,6 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://bbu1ekfgpj5g2"]
-
-[ext_resource type="Script" path="res://Level/Level Components/Scripts/score_label.gd" id="1_uvnpt"]
+[gd_scene format=3 uid="uid://bbu1ekfgpj5g2"]
 
 [node name="ScoreLabel" type="Label"]
 anchors_preset = 5
@@ -12,4 +10,3 @@ offset_bottom = 23.0
 grow_horizontal = 2
 text = "Score:"
 horizontal_alignment = 1
-script = ExtResource("1_uvnpt")

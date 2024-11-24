@@ -4,6 +4,8 @@ extends Node
 
 
 var score: int
+var highScore: int
+
 var player: Player
 var is_game_started: bool = false
 var is_game_over: bool = false
@@ -24,5 +26,9 @@ func game_start():
 func game_over():
 	is_game_over=true
 	print("GAME OVER")
+	
+	#updating the high score and score
+	if score > highScore: highScore = score
+	
 	get_tree().paused = true
 	
