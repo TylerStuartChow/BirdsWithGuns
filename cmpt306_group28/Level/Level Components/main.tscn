@@ -71,6 +71,7 @@ health = 3
 [node name="Spawner" type="Node2D" parent="."]
 script = ExtResource("3_7ba2e")
 waveDuration = 10.0
+graceTimeBetweenWaves = 4.0
 MAX_WAVE_CREATION_ITERATIONS = 25
 MAX_ADDITIONAL_GRUNTS = 10
 MIN_ENEMY_SPAWN_TIME = 0.5
