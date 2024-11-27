@@ -66,6 +66,7 @@ func CreateEnemyWave() -> void:
 			
 			difficulty += enemy.difficulty
 		
+		enemy.queue_free()
 		iterations += 1
 	
 	# to set base difficulty before it begins ramping up
@@ -90,6 +91,7 @@ func CreateEnemyWave() -> void:
 		enemyWave.append([spawnTime, enemyScene])
 		
 		difficulty += enemy.difficulty
+		enemy.queue_free()
 	
 	enemyWave.sort()
 		
