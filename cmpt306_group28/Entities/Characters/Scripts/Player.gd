@@ -102,6 +102,14 @@ func off_screen():
 	if position.y <=0:
 		position.y = 0
 
+#Spawns a powerup in Components/PowerUps.
+func AddPowerUp():
+	pass
+	
+#Does the effect of each PowerUp the player currently has. 
+func RunPowerUps():
+	pass
+
 #The Player-specific implementation of the Die() function.
 #TODO: Figure out what happens when a player dies.
 func Die():
