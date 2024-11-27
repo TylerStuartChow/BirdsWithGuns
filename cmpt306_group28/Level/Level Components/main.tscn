@@ -71,9 +71,9 @@ health = 3
 [node name="Spawner" type="Node2D" parent="."]
 script = ExtResource("3_7ba2e")
 waveDuration = 10.0
-graceTimeBetweenWaves = 4.0
-MAX_WAVE_CREATION_ITERATIONS = 25
-MAX_ADDITIONAL_GRUNTS = 10
+graceTimeBetweenWaves = 2.5
+MAX_WAVE_CREATION_ITERATIONS = 10
+MAX_ADDITIONAL_GRUNTS = 6
 MIN_ENEMY_SPAWN_TIME = 0.5
 gruntEnemy = ExtResource("3_cbyl4")
 enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("3_cbyl4")])

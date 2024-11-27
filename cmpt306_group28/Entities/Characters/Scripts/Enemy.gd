@@ -25,8 +25,8 @@ var path_wait: float
 var is_waiting: bool
 
 
-var fire_rate: float = 0.7
-var fire_timer: float = 0.0
+var fire_rate: float = 1.0
+var fire_timer: float = fire_rate
 var facing_direction = Vector2.LEFT
 var timer_for_wait: int = 0
 

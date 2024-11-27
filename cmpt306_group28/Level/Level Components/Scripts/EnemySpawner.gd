@@ -38,6 +38,18 @@ func _physics_process(delta: float) -> void:
 		waveStartTime = time + graceTimeBetweenWaves
 		CreateEnemyWave()
 	
+	# for visualizing what the state of the wave is
+	#if (time < waveStartTime):
+		##green background = grace period 
+		#$"../UI/CanvasLayer/ColorRect".color = Color(0, 0.7, 0)
+	#elif (enemyWave.is_empty()):
+		## red background = wave is active and all enemies have already spawned
+		#$"../UI/CanvasLayer/ColorRect".color = Color(0.7, 0, 0)
+	#else:
+		## blue background = wave is spawning
+		#$"../UI/CanvasLayer/ColorRect".color = Color(0, 0, 0.7)
+		#
+	
 	# spawning enemies
 	if (!enemyWave.is_empty() and time > enemyWave[0][0] and time >= prevEnemySpawnTime + MIN_ENEMY_SPAWN_TIME):
 		var tempEnemy = enemyWave.pop_front()

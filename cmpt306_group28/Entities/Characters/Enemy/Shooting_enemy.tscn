@@ -11,7 +11,7 @@ size = Vector2(106, 98)
 [node name="Shooting_enemy" type="CharacterBody2D" groups=["enemies"]]
 collision_mask = 3
 script = ExtResource("1_2o63d")
-difficulty = 2
+difficulty = 3
 bullet_path = ExtResource("2_ki6ib")
 is_shooting = true
 health = 20
