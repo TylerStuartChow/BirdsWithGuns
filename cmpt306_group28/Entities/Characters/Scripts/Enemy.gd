@@ -8,8 +8,9 @@ class_name Enemy
 
 #------Whenever you create a new enemy. Set these values to something in the inspector, not in this script.------
 @export var difficulty: int
-#const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
-@export var bullet_path: PackedScene #does the same thing as the commented code above.
+# had to change this back since it was instantiating null scenes.
+const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
+#@export var bullet_path: PackedScene #does the same thing as the commented code above.
 @export var is_shooting: bool
 
 #var pathing = preload("res://Entities/Characters/Enemy/MovementPatterns/AIPath.tscn")
@@ -37,6 +38,7 @@ var player: Player = null
 var move_speed = 100
 #var rush_speed = 10
 var is_rushing: bool
+
 
 func _ready() -> void:
 	#Gets the reference of the player from the GameManager Singleton
@@ -96,7 +98,7 @@ func _physics_process(delta: float) -> void:
 	if is_shooting:
 		fire_timer -= delta
 		if fire_timer <= 0:
-			shoot()
+			cur_weapon.shoot(global_position, -Vector2. RIGHT)
 			fire_timer = fire_rate
 
 func is_off_screen() -> bool:
@@ -104,15 +106,11 @@ func is_off_screen() -> bool:
 	return !viewport_rect.has_point(global_position)
 
 func shoot():
-	var bullet = bullet_path.instantiate()
-	
-	var bullet_offset = facing_direction * 50
-	bullet.position = global_position
-	
-	bullet.direction = -Vector2.RIGHT
-	bullet.zdex = z_index - 1
-	
-	get_tree().current_scene.add_child(bullet)
+	if cur_weapon:
+		# Use the weapon's shoot method, passing the enemy's position and direction
+		cur_weapon.shoot(global_position, -Vector2.RIGHT)  # Enemies shoot left
+	else:
+		print("Enemy has no weapon equipped!")
 
 
 func move(delta: float):
