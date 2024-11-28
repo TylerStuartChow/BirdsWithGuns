@@ -2,15 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
-[ext_resource type="PackedScene" uid="uid://ctj8k33i2nq5o" path="res://Power-ups/Guns/Bullet/Bullet.tscn" id="2_ypd0d"]
 [ext_resource type="PackedScene" uid="uid://cs8bgjj14cdsr" path="res://Entities/Characters/Enemy/MovementPatterns/AIPath.tscn" id="3_ie7c8"]
+[ext_resource type="Script" path="res://Power-ups/Guns/Scripts/NormalGun.gd" id="3_yp5nh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
 size = Vector2(106, 98)
 
 [node name="TemplateEnemy" type="CharacterBody2D"]
 script = ExtResource("1_2o63d")
-bullet_path = ExtResource("2_ypd0d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_x8ave")
@@ -24,6 +23,12 @@ texture = ExtResource("1_0bhy7")
 [node name="Components" type="Node2D" parent="."]
 
 [node name="Guns" type="Node2D" parent="Components"]
+
+[node name="Normal" type="Node2D" parent="Components/Guns"]
+z_index = -1
+script = ExtResource("3_yp5nh")
+bullet_speed = 700.0
+shooter_type = "enemy"
 
 [node name="Path" type="Node2D" parent="Components"]
 
