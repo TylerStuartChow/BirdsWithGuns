@@ -30,6 +30,7 @@ texture = ExtResource("2_he6qh")
 [node name="Guns" type="Node2D" parent="Components"]
 
 [node name="Shotgun" parent="Components/Guns" instance=ExtResource("3_mr0qi")]
+shooter_type = "enemy"
 
 [node name="Path" type="Node2D" parent="Components"]
 
