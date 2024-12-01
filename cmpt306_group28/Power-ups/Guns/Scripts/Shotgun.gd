@@ -25,6 +25,7 @@ func play_sound():
 		var audio_player = AudioStreamPlayer.new()
 		audio_player.stream = sound
 		add_child(audio_player)
+		audio_player.volume_db = -19
 		audio_player.play()
 		audio_player.connect("finished", Callable(audio_player, "queue_free"))
 
