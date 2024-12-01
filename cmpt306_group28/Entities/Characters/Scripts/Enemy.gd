@@ -147,6 +147,7 @@ func blow_up():
 		Die()
 
 func play_sound():
+	
 	if sound: 
 		var audio_player = AudioStreamPlayer.new()
 		audio_player.stream = sound

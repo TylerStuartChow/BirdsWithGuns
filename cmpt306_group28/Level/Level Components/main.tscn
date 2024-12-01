@@ -85,7 +85,3 @@ position = Vector2(578, 328)
 
 [node name="Collectable" parent="." instance=ExtResource("8_vmmk5")]
 position = Vector2(458, 232)
-
-[node name="Bomber_enemy" parent="." instance=ExtResource("10_5tey6")]
-position = Vector2(428, 554)
-sound = null
