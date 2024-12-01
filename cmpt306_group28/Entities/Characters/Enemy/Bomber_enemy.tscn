@@ -1,9 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://grgcl231k1ud"]
+[gd_scene load_steps=8 format=3 uid="uid://w3xyn50yqele"]
 
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_ea4n4"]
 [ext_resource type="AudioStream" uid="uid://dejadgcsgn2ou" path="res://Assets/Audio/explosions/explosion 1.wav" id="2_8e1yi"]
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="2_y1oux"]
-[ext_resource type="PackedScene" uid="uid://ce8m3ugl6ylec" path="res://Entities/Characters/Enemy/MovementPatterns/bomberPattern.tscn" id="3_cejbe"]
+[ext_resource type="PackedScene" path="res://Entities/Characters/Enemy/MovementPatterns/bomberPattern.tscn" id="3_cejbe"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/bomber_pattern.gd" id="4_y468j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w417j"]
