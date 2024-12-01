@@ -96,8 +96,10 @@ func _physics_process(delta: float) -> void:
 		move(delta)
 	
 	if pattern.name=="bomberPattern":
-		move(delta);
-		if position.x<=200:
+		move(delta)
+		var speed = Vector2(pattern.speed,0)*delta
+		var collision = move_and_slide()
+		if position.x<=200 or collision:
 			blow_up(delta)
 			
 	
@@ -128,13 +130,17 @@ func blow_up(delta: float):
 	var explosion_rad = Vector2(5,5)
 	var explosion_spd = 0.1
 	var explosion_linger=0.5
+	$CollisionShape2D.disabled=true
 	self.scale = self.scale.cubic_interpolate(explosion_rad,self.scale,explosion_rad,explosion_spd)
+	
+	#var collision = move_and_slide()
+	#if collision:
+		#var collider =
+		#collider-=health
+	
 	if self.scale.distance_to(explosion_rad)<explosion_linger:
 		Die()
-	#var collision = move_and_collide(Vector2(-2000,0))
-	#if collision:
-		#collision.get_collider().health-=1
-		#Die()
+	
 	
 
 func hit_player():

@@ -31,3 +31,5 @@ texture = ExtResource("2_y1oux")
 
 [node name="bomberPattern" parent="Components/Path" instance=ExtResource("3_cejbe")]
 script = ExtResource("4_y468j")
+speed = 100
+timer = 1.5
