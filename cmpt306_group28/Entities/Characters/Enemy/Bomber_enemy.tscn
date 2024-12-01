@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://grgcl231k1ud"]
+[gd_scene load_steps=6 format=3 uid="uid://grgcl231k1ud"]
 
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_ea4n4"]
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="2_y1oux"]
 [ext_resource type="PackedScene" uid="uid://ce8m3ugl6ylec" path="res://Entities/Characters/Enemy/MovementPatterns/bomberPattern.tscn" id="3_cejbe"]
+[ext_resource type="Script" path="res://Entities/Characters/Scripts/bomber_pattern.gd" id="4_y468j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
 size = Vector2(106, 98)
@@ -29,3 +30,4 @@ texture = ExtResource("2_y1oux")
 [node name="Path" type="Node2D" parent="Components"]
 
 [node name="bomberPattern" parent="Components/Path" instance=ExtResource("3_cejbe")]
+script = ExtResource("4_y468j")

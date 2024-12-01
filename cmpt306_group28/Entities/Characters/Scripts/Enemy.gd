@@ -95,7 +95,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		move(delta)
 	
-	
+	if pattern.name=="bomberPattern":
+		move(delta);
 	
 	if is_shooting:
 		fire_timer -= delta
