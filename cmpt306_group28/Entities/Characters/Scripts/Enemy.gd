@@ -5,6 +5,8 @@ class_name Enemy
 #-cur_weapon
 
 @onready var gun_node = $Components/Guns
+@onready var audio = $AudioStreamPlayer
+@export var sound: AudioStream
 
 #------Whenever you create a new enemy. Set these values to something in the inspector, not in this script.------
 @export var difficulty: int
@@ -29,7 +31,7 @@ var is_waiting: bool
 var fire_rate: float = 1.0
 var fire_timer: float = fire_rate
 var facing_direction = Vector2.LEFT
-var timer_for_wait: int = 0
+var explotion_timer: int = 1
 
 var player: Player = null
 #var follow_speed = 100
@@ -39,6 +41,10 @@ var move_speed = 100
 #var rush_speed = 10
 var is_rushing: bool
 
+#vars for exploding enemy
+var explosion_rad = Vector2(5,5)
+var explosion_spd = 0.1
+var explosion_linger=0.5
 
 func _ready() -> void:
 	#Gets the reference of the player from the GameManager Singleton
@@ -82,7 +88,9 @@ func _ready() -> void:
 func rush(rush_speed: float):
 	var collision = move_and_collide(Vector2(-rush_speed,0))
 	if collision:
-		hit_player()
+		var collider = collision.get_collider()
+		if collider==player:
+			hit_player()
 	elif is_off_screen():
 		Die()
 
@@ -93,7 +101,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		move(delta)
 	
-	
+	if pattern.name=="bomberPattern":
+		move(delta)
+		var speed = Vector2(pattern.speed,0)*delta
+		var collision = move_and_slide()
+		if position.x<=200 or collision:
+			pattern.is_moving=false
+			blow_up()
+			
+			
 	
 	if is_shooting:
 		fire_timer -= delta
@@ -118,6 +134,27 @@ func move(delta: float):
 	position = position.move_toward(pattern.position, move_speed * delta)
 	#pass
 
+func blow_up():
+	if $Area2D.overlaps_body(player):
+		$CollisionShape2D.disabled = true
+		$Area2D/CollisionShape2D.disabled=true
+		player.health-=1
+	
+	play_sound()
+	
+	self.scale = self.scale.cubic_interpolate(explosion_rad,self.scale,explosion_rad,explosion_spd)
+	if self.scale.distance_to(explosion_rad)<explosion_linger:
+		Die()
+
+func play_sound():
+	
+	if sound: 
+		var audio_player = AudioStreamPlayer.new()
+		audio_player.stream = sound
+		add_child(audio_player)
+		audio_player.volume_db = -19
+		audio_player.play()
+		audio_player.connect("finished", Callable(audio_player, "queue_free"))
 
 func hit_player():
 	print("collision")
