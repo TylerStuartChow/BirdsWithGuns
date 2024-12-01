@@ -82,7 +82,9 @@ func _ready() -> void:
 func rush(rush_speed: float):
 	var collision = move_and_collide(Vector2(-rush_speed,0))
 	if collision:
-		hit_player()
+		var collider = collision.get_collider()
+		if collider==player:
+			hit_player()
 	elif is_off_screen():
 		Die()
 

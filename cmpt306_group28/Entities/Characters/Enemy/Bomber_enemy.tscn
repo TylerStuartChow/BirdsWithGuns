@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://grgcl231k1ud"]
+
+[ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_ea4n4"]
+[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="2_y1oux"]
+[ext_resource type="PackedScene" uid="uid://ce8m3ugl6ylec" path="res://Entities/Characters/Enemy/MovementPatterns/bomberPattern.tscn" id="3_cejbe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
+size = Vector2(106, 98)
+
+[node name="Bomber_enemy" type="CharacterBody2D" groups=["enemies"]]
+collision_mask = 3
+script = ExtResource("1_ea4n4")
+difficulty = 1
+health = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_x8ave")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.75, 0.75)
+
+[node name="Placeholder" type="Sprite2D" parent="Visual"]
+texture = ExtResource("2_y1oux")
+
+[node name="Components" type="Node2D" parent="."]
+
+[node name="Guns" type="Node2D" parent="Components"]
+
+[node name="Path" type="Node2D" parent="Components"]
+
+[node name="bomberPattern" parent="Components/Path" instance=ExtResource("3_cejbe")]
