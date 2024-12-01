@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=11 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
 [ext_resource type="PackedScene" uid="uid://d1rhuel8lhirs" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="5_p7kep"]
 [ext_resource type="PackedScene" uid="uid://c3epdkr7r2l5r" path="res://Power-ups/Non-Gun/Collectable.tscn" id="8_vmmk5"]
+[ext_resource type="PackedScene" uid="uid://di22ktsbh00" path="res://Entities/Characters/Enemy/Shotgun_enemy.tscn" id="9_yic5e"]
+[ext_resource type="PackedScene" uid="uid://grgcl231k1ud" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
 
 [node name="Main" type="Node2D"]
 
@@ -76,7 +78,7 @@ MAX_WAVE_CREATION_ITERATIONS = 10
 MAX_ADDITIONAL_GRUNTS = 6
 MIN_ENEMY_SPAWN_TIME = 0.5
 gruntEnemy = ExtResource("3_cbyl4")
-enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("3_cbyl4")])
+enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("3_cbyl4"), ExtResource("10_5tey6"), ExtResource("9_yic5e")])
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(578, 328)

@@ -20,6 +20,10 @@ config/icon="res://Assets/Visual/icon.svg"
 Gamemanager="*res://Level/Singletons/GAMEMANAGER.gd"
 PowerUpList="*res://Level/Singletons/power_up_list.tscn"
 
+[editor]
+
+movie_writer/movie_file="C:/Users/Raimbek/Videos/Godot_movies/Project.avi"
+
 [global_group]
 
 enemies=""
