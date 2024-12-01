@@ -132,9 +132,9 @@ func blow_up(delta: float):
 	var explosion_spd = 0.1
 	var explosion_linger=0.5
 	var collision = move_and_collide(Vector2(-100,0)*delta)
-	if collision:
-		collision.get_collider().health-=1
-		$CollisionShape2D.disabled=true
+	if $Area2D.overlaps_body(player):
+		$Area2D/CollisionShape2D.disabled = true
+		player.health-=1
 	self.scale = self.scale.cubic_interpolate(explosion_rad,self.scale,explosion_rad,explosion_spd)
 	
 	#var collision = move_and_slide()
