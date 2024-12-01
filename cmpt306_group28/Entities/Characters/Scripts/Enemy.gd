@@ -5,6 +5,7 @@ class_name Enemy
 #-cur_weapon
 
 @onready var gun_node = $Components/Guns
+@export var sound: AudioStream
 
 #------Whenever you create a new enemy. Set these values to something in the inspector, not in this script.------
 @export var difficulty: int
@@ -105,7 +106,11 @@ func _physics_process(delta: float) -> void:
 		var collision = move_and_slide()
 		if position.x<=200 or collision:
 			pattern.is_moving=false
+			var audio_player=$AudioStreamPlayer
+			audio_player.stream=sound
+			audio_player.play()
 			blow_up()
+			
 			
 	
 	if is_shooting:
@@ -136,17 +141,19 @@ func blow_up():
 		$CollisionShape2D.disabled = true
 		$Area2D/CollisionShape2D.disabled=true
 		player.health-=1
+	#audio_player.connect("finished", Callable(audio_player, "queue_free"))
 	self.scale = self.scale.cubic_interpolate(explosion_rad,self.scale,explosion_rad,explosion_spd)
-	
-	#var collision = move_and_slide()
-	#if collision:
-		#var collider =
-		#collider-=health
-	
 	if self.scale.distance_to(explosion_rad)<explosion_linger:
 		Die()
-	
-	
+
+func play_sound():
+	if sound:
+		var audio_player = AudioStreamPlayer.new()
+		audio_player.stream = sound
+		add_child(audio_player)
+		audio_player.volume_db = -19
+		audio_player.play()
+		audio_player.connect("finished", Callable(audio_player, "queue_free"))
 
 func hit_player():
 	print("collision")

@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://grgcl231k1ud"]
+[gd_scene load_steps=8 format=3 uid="uid://grgcl231k1ud"]
 
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_ea4n4"]
+[ext_resource type="AudioStream" uid="uid://dejadgcsgn2ou" path="res://Assets/Audio/explosions/explosion 1.wav" id="2_8e1yi"]
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="2_y1oux"]
 [ext_resource type="PackedScene" uid="uid://ce8m3ugl6ylec" path="res://Entities/Characters/Enemy/MovementPatterns/bomberPattern.tscn" id="3_cejbe"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/bomber_pattern.gd" id="4_y468j"]
@@ -15,6 +16,7 @@ size = Vector2(100, 99)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1_ea4n4")
+sound = ExtResource("2_8e1yi")
 difficulty = 1
 health = 20
 
@@ -45,3 +47,7 @@ texture = ExtResource("2_y1oux")
 script = ExtResource("4_y468j")
 speed = 100
 timer = 1.5
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_8e1yi")
+volume_db = 1.0
