@@ -5,8 +5,8 @@ class_name Enemy
 #-cur_weapon
 
 @onready var gun_node = $Components/Guns
-@onready var audio = $AudioStreamPlayer
-@export var sound: AudioStream
+#@onready var audio = $AudioStreamPlayer
+#@export var sound: AudioStream
 
 #------Whenever you create a new enemy. Set these values to something in the inspector, not in this script.------
 @export var difficulty: int

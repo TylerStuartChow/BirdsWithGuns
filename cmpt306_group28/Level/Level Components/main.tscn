@@ -8,8 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
 [ext_resource type="PackedScene" uid="uid://d1rhuel8lhirs" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="5_p7kep"]
 [ext_resource type="PackedScene" uid="uid://c3epdkr7r2l5r" path="res://Power-ups/Non-Gun/Collectable.tscn" id="8_vmmk5"]
-[ext_resource type="PackedScene" uid="uid://di22ktsbh00" path="res://Entities/Characters/Enemy/Shotgun_enemy.tscn" id="9_yic5e"]
-[ext_resource type="PackedScene" uid="uid://grgcl231k1ud" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
+[ext_resource type="PackedScene" path="res://Entities/Characters/Enemy/Shotgun_enemy.tscn" id="9_yic5e"]
+[ext_resource type="PackedScene" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
 
 [node name="Main" type="Node2D"]
 
