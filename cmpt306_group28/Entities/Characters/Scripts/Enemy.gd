@@ -140,21 +140,21 @@ func blow_up():
 		$Area2D/CollisionShape2D.disabled=true
 		player.health-=1
 	
-	play_sound()
+	#play_sound()
 	
 	self.scale = self.scale.cubic_interpolate(explosion_rad,self.scale,explosion_rad,explosion_spd)
 	if self.scale.distance_to(explosion_rad)<explosion_linger:
 		Die()
 
-func play_sound():
-	
-	if sound: 
-		var audio_player = AudioStreamPlayer.new()
-		audio_player.stream = sound
-		add_child(audio_player)
-		audio_player.volume_db = -19
-		audio_player.play()
-		audio_player.connect("finished", Callable(audio_player, "queue_free"))
+#func play_sound():
+	#
+	#if sound: 
+		#var audio_player = AudioStreamPlayer.new()
+		#audio_player.stream = sound
+		#add_child(audio_player)
+		#audio_player.volume_db = -19
+		#audio_player.play()
+		#audio_player.connect("finished", Callable(audio_player, "queue_free"))
 
 func hit_player():
 	print("collision")
