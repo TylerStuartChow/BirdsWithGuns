@@ -39,6 +39,10 @@ var move_speed = 100
 #var rush_speed = 10
 var is_rushing: bool
 
+#vars for exploding enemy
+var explosion_rad = Vector2(5,5)
+var explosion_spd = 0.1
+var explosion_linger=0.5
 
 func _ready() -> void:
 	#Gets the reference of the player from the GameManager Singleton
@@ -101,7 +105,7 @@ func _physics_process(delta: float) -> void:
 		var collision = move_and_slide()
 		if position.x<=200 or collision:
 			pattern.is_moving=false
-			blow_up(delta)
+			blow_up()
 			
 	
 	if is_shooting:
@@ -127,13 +131,10 @@ func move(delta: float):
 	position = position.move_toward(pattern.position, move_speed * delta)
 	#pass
 
-func blow_up(delta: float):
-	var explosion_rad = Vector2(5,5)
-	var explosion_spd = 0.1
-	var explosion_linger=0.5
-	var collision = move_and_collide(Vector2(-100,0)*delta)
+func blow_up():
 	if $Area2D.overlaps_body(player):
-		$Area2D/CollisionShape2D.disabled = true
+		$CollisionShape2D.disabled = true
+		$Area2D/CollisionShape2D.disabled=true
 		player.health-=1
 	self.scale = self.scale.cubic_interpolate(explosion_rad,self.scale,explosion_rad,explosion_spd)
 	

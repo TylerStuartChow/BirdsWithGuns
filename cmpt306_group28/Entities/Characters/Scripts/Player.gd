@@ -62,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	#code for the rate of shooting
 	fire_timer -= delta
 	if fire_timer <= 0:
-		#cur_weapon.shoot(global_position, Vector2. RIGHT)
+		cur_weapon.shoot(global_position, Vector2. RIGHT)
 		
 		fire_timer = fire_rate
 		
