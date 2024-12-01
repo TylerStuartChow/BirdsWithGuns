@@ -52,4 +52,31 @@ fire_rate = 0.001
 shooter_type = "player"
 sound = ExtResource("7_3jmyp")
 
-[node name="PowerUps" type="Node2D" parent="Components"]
+[node name="Shotgun2" type="Node2D" parent="Components/Guns"]
+script = ExtResource("4_v54ub")
+ammo_per_shot = 3
+spread_angle = 5.0
+shooter_type = "player"
+sound = ExtResource("5_q5spk")
+
+[node name="Normal2" type="Node2D" parent="Components/Guns"]
+z_index = -1
+script = ExtResource("5_j2y77")
+fire_rate = 0.4
+shooter_type = "player"
+sound = ExtResource("7_cn25y")
+
+[node name="MachineGun2" type="Node2D" parent="Components/Guns"]
+script = ExtResource("5_j2y77")
+fire_rate = 0.001
+shooter_type = "player"
+sound = ExtResource("7_3jmyp")
+
+[node name="PowerUps" type="HBoxContainer" parent="Components"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+alignment = 1

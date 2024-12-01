@@ -66,6 +66,8 @@ func _physics_process(delta: float) -> void:
 		
 		fire_timer = fire_rate
 		
+	
+	RunPowerUps(delta)
 	#score_label_instance.add_point(1 * delta)
 	#score_label_instance.position = Vector2(10, 10)
 
@@ -93,11 +95,19 @@ func _on_bullet_hit(enemy):
 	enemy.Die()
 
 #TODO: Add functionality for powerups.
-func SpawnPowerUps(powerup):
-	#if there is a powerup inside the Powerup node then delete it.
-	if powerUp_node.get_child_count() != 0:
-		for child in powerUp_node.get_children():
-			queue_free()
+func SpawnPowerUps(powerup: PackedScene):
+	#Create an instance of the PowerUp and connect it to the player so that it can modify it.
+	var powerupInstance = powerup.instantiate()
+	if powerupInstance is PowerUp:
+		powerupInstance.player = self
+	
+	powerUp_node.add_child(powerupInstance)
+	
+#Does the effect of each PowerUp the player currently has. 
+func RunPowerUps(delta: float):
+	for child in powerUp_node.get_children():
+		if child is PowerUp:
+			child.Execute(delta)
 
 #TODO: Add fucntionality for guns.
 func SpawnGuns(gun):
@@ -112,13 +122,6 @@ func off_screen():
 	if position.y <=0:
 		position.y = 0
 
-#Spawns a powerup in Components/PowerUps.
-func AddPowerUp():
-	pass
-	
-#Does the effect of each PowerUp the player currently has. 
-func RunPowerUps():
-	pass
 
 #The Player-specific implementation of the Die() function.
 #TODO: Figure out what happens when a player dies.

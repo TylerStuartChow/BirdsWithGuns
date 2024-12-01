@@ -1,13 +1,40 @@
 extends Area2D
 class_name  collectable
 
+#How fast it moves across the screen. Based on background speed.
 var speed: int
 
-var powerUp
+var powerUpScene: PackedScene
+var powerup: PowerUp
+
+var timer: float = 20
+
+
+
+
+func _ready() -> void:
+	createPowerUp()
+
+func createPowerUp():
+	powerUpScene = PowerUpList.generatePowerUp()
+	var _powerup = powerUpScene.instantiate()
+	$Visual.add_child(_powerup)
+	
+	#this just checks that the scene that PowerUpList is giving us is actually in PowerUp class
+	if _powerup is PowerUp:
+		powerup = _powerup
+	else:
+		$Visual.get_child(0).queue_free()
+		createPowerUp()
 
 #The collectible will move to the left every frame.
 func _process(delta: float) -> void:
 	position.x -= delta * get_speed()
+	
+	timer -= delta
+	#if this has existed for 20 seconds then delete it.
+	if timer <= 0:
+		queue_free()
 	
 #TODO: Need to make collectibles ramp up in speed based on the background speed.
 func get_speed() -> int:
@@ -16,4 +43,6 @@ func get_speed() -> int:
 #When the player enters the area it will spawn the powerUp in the player.
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
-		print("Player in")
+		print("Entered!")
+		body.SpawnPowerUps(powerUpScene)
+		queue_free()

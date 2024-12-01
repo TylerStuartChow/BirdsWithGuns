@@ -18,6 +18,7 @@ config/icon="res://Assets/Visual/icon.svg"
 [autoload]
 
 Gamemanager="*res://Level/Singletons/GAMEMANAGER.gd"
+PowerUpList="*res://Level/Singletons/power_up_list.tscn"
 
 [global_group]
 
@@ -34,5 +35,6 @@ Jump={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

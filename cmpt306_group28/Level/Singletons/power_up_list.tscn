@@ -1,0 +1,9 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqeugf6ocuumi"]
+
+[ext_resource type="Script" path="res://Level/Singletons/POWERUPLIST.gd" id="1_o8do8"]
+[ext_resource type="PackedScene" uid="uid://bg1fir5bcac2x" path="res://Power-ups/Non-Gun/PowerUp_Scenes/HealPowerUp.tscn" id="2_2lll0"]
+[ext_resource type="PackedScene" uid="uid://b16g4utvx8vte" path="res://Power-ups/Non-Gun/PowerUp_Scenes/RegenPowerUp.tscn" id="3_p2y62"]
+
+[node name="PowerUpListScene" type="Node2D"]
+script = ExtResource("1_o8do8")
+powerUpList = Array[PackedScene]([ExtResource("2_2lll0"), ExtResource("3_p2y62")])
