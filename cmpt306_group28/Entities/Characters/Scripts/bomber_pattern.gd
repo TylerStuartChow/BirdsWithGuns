@@ -2,6 +2,7 @@ extends AIPath
 
 
 var up: bool = false;
+var is_moving = true
 @export var speed = 100
 @export var timer = 1.5;
 # Called when the node enters the scene tree for the first time.
@@ -18,11 +19,12 @@ func _process(delta: float) -> void:
 	timer -= delta
 
 func float_to()->void:
-	if !up:
-		position.y = position.y-50
-		up = true
-	else:
-		position.y = position.y+50
-		up = false
+	if is_moving:
+		if !up:
+			position.y = position.y-50
+			up = true
+		else:
+			position.y = position.y+50
+			up = false
 
 	
