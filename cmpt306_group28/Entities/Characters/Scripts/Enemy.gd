@@ -29,7 +29,7 @@ var is_waiting: bool
 var fire_rate: float = 1.0
 var fire_timer: float = fire_rate
 var facing_direction = Vector2.LEFT
-var timer_for_wait: int = 0
+var explotion_timer: int = 1
 
 var player: Player = null
 #var follow_speed = 100
@@ -97,6 +97,9 @@ func _physics_process(delta: float) -> void:
 	
 	if pattern.name=="bomberPattern":
 		move(delta);
+		if position.x<=200:
+			blow_up(delta)
+			
 	
 	if is_shooting:
 		fire_timer -= delta
@@ -121,6 +124,18 @@ func move(delta: float):
 	position = position.move_toward(pattern.position, move_speed * delta)
 	#pass
 
+func blow_up(delta: float):
+	var explosion_rad = Vector2(5,5)
+	var explosion_spd = 0.1
+	var explosion_linger=0.5
+	self.scale = self.scale.cubic_interpolate(explosion_rad,self.scale,explosion_rad,explosion_spd)
+	if self.scale.distance_to(explosion_rad)<explosion_linger:
+		Die()
+	#var collision = move_and_collide(Vector2(-2000,0))
+	#if collision:
+		#collision.get_collider().health-=1
+		#Die()
+	
 
 func hit_player():
 	print("collision")

@@ -1,12 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=7 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/tutorial_and_end.gd" id="2_ubmy3"]
-[ext_resource type="Script" path="res://Level/Level Components/Scripts/EnemySpawner.gd" id="3_7ba2e"]
-[ext_resource type="PackedScene" uid="uid://bsv7tj3hjkayy" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_cbyl4"]
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
-[ext_resource type="PackedScene" uid="uid://d1rhuel8lhirs" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="5_p7kep"]
 [ext_resource type="PackedScene" uid="uid://c3epdkr7r2l5r" path="res://Power-ups/Non-Gun/Collectable.tscn" id="8_vmmk5"]
 [ext_resource type="PackedScene" uid="uid://grgcl231k1ud" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
 
@@ -68,16 +65,6 @@ color = Color(0.213377, 0.374174, 0.430941, 1)
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
 position = Vector2(115, 348)
 health = 3
-
-[node name="Spawner" type="Node2D" parent="."]
-script = ExtResource("3_7ba2e")
-waveDuration = 10.0
-graceTimeBetweenWaves = 2.5
-MAX_WAVE_CREATION_ITERATIONS = 10
-MAX_ADDITIONAL_GRUNTS = 6
-MIN_ENEMY_SPAWN_TIME = 0.5
-gruntEnemy = ExtResource("3_cbyl4")
-enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("3_cbyl4")])
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(578, 328)
