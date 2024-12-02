@@ -12,7 +12,7 @@ size = Vector2(106, 98)
 [node name="Shotgun_enemy" type="CharacterBody2D" groups=["enemies"]]
 collision_mask = 3
 script = ExtResource("1_gk7en")
-difficulty = 5
+difficulty = 8
 is_shooting = true
 health = 20
 
@@ -31,7 +31,8 @@ texture = ExtResource("2_he6qh")
 [node name="Guns" type="Node2D" parent="Components"]
 
 [node name="Shotgun" parent="Components/Guns" instance=ExtResource("3_mr0qi")]
-fire_rate = 1.5
+fire_rate = 2.0
+ammo_per_shot = 3
 shooter_type = "enemy"
 sound = ExtResource("4_0w3kf")
 

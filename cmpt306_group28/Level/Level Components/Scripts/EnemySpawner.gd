@@ -83,8 +83,8 @@ func CreateEnemyWave() -> void:
 		iterations += 1
 	
 	# to set base difficulty before it begins ramping up
-	if (score <= 6): #TODO: set base difficulty threshold and difficulty
-		for num in range(3):
+	if (score <= 20): #TODO: set base difficulty threshold and difficulty
+		for num in range(4):
 			var spawnTime = randf_range(waveStartTime, waveStartTime + waveDuration)
 			var enemyScene = gruntEnemy
 			enemyWave.append([spawnTime, enemyScene])
