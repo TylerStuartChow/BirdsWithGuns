@@ -1,13 +1,17 @@
 extends Area2D
 class_name Bullet
 
-@export var speed: float = 1000.0
+@export var speed: float
 @export var direction: Vector2 = Vector2.RIGHT
+@export var enemy_hit_sound: AudioStream  # Sound to play when an enemy is hit
+@export var player_hit_sound: AudioStream 
 var zdex: int
 signal hit_enemy
 
 var timer_to_collide: float = 0.05
 var ready_to_collide: bool = false
+
+var shooter: String
 
 func _ready() -> void:
 	top_level = true
@@ -34,10 +38,20 @@ func is_off_screen() -> bool:
 #function to signal when a bullet hits an enemy
 func _on_body_entered(body):
 	if ready_to_collide:
-		if body.is_in_group("enemies"):
+		if body.is_in_group("enemies") and shooter == "player":
+			play_sound(enemy_hit_sound)
 			emit_signal("hit_enemy", body)
 			queue_free()  # Remove the bullet
-		if body.is_in_group("player"):
+		elif body.is_in_group("player") and shooter == "enemy":
+			play_sound(player_hit_sound)
 			body.health-=1
 			queue_free()
+
+func play_sound(sound: AudioStream):
+	if sound:
+		var audio_player = AudioStreamPlayer.new()
+		audio_player.stream = sound
+		get_tree().current_scene.add_child(audio_player)  # Add to the bullet node temporarily
+		audio_player.play()
+		audio_player.connect("finished", Callable(audio_player, "queue_free"))
 		

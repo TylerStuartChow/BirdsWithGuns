@@ -9,6 +9,7 @@ extends Node2D
 
 
 @export var waveDuration: float
+@export var graceTimeBetweenWaves: float
 @export var MAX_WAVE_CREATION_ITERATIONS: int
 @export var MAX_ADDITIONAL_GRUNTS: int # max number of grunts to spawn if wave creation timed out before reaching the right difficulty
 @export var MIN_ENEMY_SPAWN_TIME: float # minimum time until the next enemy is allowed to spawn
@@ -18,7 +19,7 @@ extends Node2D
 @export var enemyArray: Array[PackedScene] = [] 
 
 #var score = 0.0 #TODO: temporary variable until the score system is set up
-var waveStartTime = 5.0 
+var waveStartTime = 1.0
 
 var enemyWave = []
 var prevEnemySpawnTime = 0.0 # the time when the previous enemy was spawned, used to prevent too many enemies from spawning at the same time
@@ -34,8 +35,20 @@ func _physics_process(delta: float) -> void:
 	
 	# create new wave of enemies
 	if (time >= waveStartTime + waveDuration):
+		waveStartTime = time + graceTimeBetweenWaves
 		CreateEnemyWave()
-		waveStartTime = time
+	
+	# for visualizing what the state of the wave is
+	#if (time < waveStartTime):
+		##green background = grace period 
+		#$"../UI/CanvasLayer/ColorRect".color = Color(0, 0.7, 0)
+	#elif (enemyWave.is_empty()):
+		## red background = wave is active and all enemies have already spawned
+		#$"../UI/CanvasLayer/ColorRect".color = Color(0.7, 0, 0)
+	#else:
+		## blue background = wave is spawning
+		#$"../UI/CanvasLayer/ColorRect".color = Color(0, 0, 0.7)
+		#
 	
 	# spawning enemies
 	if (!enemyWave.is_empty() and time > enemyWave[0][0] and time >= prevEnemySpawnTime + MIN_ENEMY_SPAWN_TIME):

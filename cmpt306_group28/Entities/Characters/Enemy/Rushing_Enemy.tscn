@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://d1rhuel8lhirs"]
+[gd_scene load_steps=5 format=3 uid="uid://d1rhuel8lhirs"]
 
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
-[ext_resource type="PackedScene" uid="uid://ctj8k33i2nq5o" path="res://Power-ups/Guns/Bullet/Bullet.tscn" id="2_oscur"]
 [ext_resource type="PackedScene" uid="uid://ii4fw4qjnloc" path="res://Entities/Characters/Enemy/MovementPatterns/FollowAndRushPattern.tscn" id="4_63k7w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
@@ -12,7 +11,6 @@ size = Vector2(106, 98)
 collision_mask = 3
 script = ExtResource("1_2o63d")
 difficulty = 1
-bullet_path = ExtResource("2_oscur")
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

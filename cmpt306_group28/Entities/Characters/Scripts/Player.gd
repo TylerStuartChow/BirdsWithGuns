@@ -15,6 +15,7 @@ var is_jumping: bool
 var is_floating: bool
 
 #shooting related vars
+#@export var bullet_path: PackedScene
 const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
 var fire_rate: float = 0.2
 var fire_timer: float = 0.0
@@ -30,7 +31,12 @@ func _ready() -> void:
 	#when the game starts the player is floating in place. They will need to press the jump button.
 	is_floating = true
 	if gun_node.get_child_count() > 0:
-		cur_weapon = gun_node.get_child(0)
+		cur_weapon = gun_node.get_child(1)
+		print("Equipped weapon:", cur_weapon)
+	else:
+		print("No weapons found in gun_node!")
+	
+	add_to_group("player")
 	
 
 func _physics_process(delta: float) -> void:
@@ -56,7 +62,8 @@ func _physics_process(delta: float) -> void:
 	#code for the rate of shooting
 	fire_timer -= delta
 	if fire_timer <= 0:
-		shoot()
+		cur_weapon.shoot(global_position, Vector2. RIGHT)
+		
 		fire_timer = fire_rate
 		
 	
@@ -66,18 +73,21 @@ func _physics_process(delta: float) -> void:
 
 #shoot function for the player
 func shoot():
-	var bullet = bullet_path.instantiate()
-	
-	var bullet_offset = facing_direction * 50
-	bullet.position = global_position
-	
-	bullet.direction = Vector2.RIGHT
-	bullet.top_level = true
-	bullet.zdex = z_index - 1
-	
-	get_tree().current_scene.add_child(bullet)
-	
-	bullet.connect("hit_enemy", Callable(self, "_on_bullet_hit"))
+	if cur_weapon:  # Check if the player has an equipped weapon
+		cur_weapon.shoot(global_position, facing_direction)
+	#var bullet = bullet_path.instantiate()
+	#
+	#var bullet_offset = facing_direction * 50
+	#bullet.position = global_position
+	#
+	#bullet.direction = Vector2.RIGHT
+	#bullet.top_level = true
+	#bullet.zdex = z_index - 1
+	#bullet.shooter = "player"
+	#
+	#get_tree().current_scene.add_child(bullet)
+	#
+	#bullet.connect("hit_enemy", Callable(self, "_on_bullet_hit"))
 
 #signal that adds 1 to the score when a bullet hits an enemy
 func _on_bullet_hit(enemy):

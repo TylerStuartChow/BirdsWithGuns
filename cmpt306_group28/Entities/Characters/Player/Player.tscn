@@ -1,8 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://fxvq4xo527wg"]
+[gd_scene load_steps=10 format=3 uid="uid://fxvq4xo527wg"]
 
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Player.gd" id="1_nohft"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/PlayerView.gd" id="2_fa7o8"]
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="2_kf2x3"]
+[ext_resource type="Script" path="res://Power-ups/Guns/Scripts/Shotgun.gd" id="4_v54ub"]
+[ext_resource type="Script" path="res://Power-ups/Guns/Scripts/NormalGun.gd" id="5_j2y77"]
+[ext_resource type="AudioStream" uid="uid://cfo0rune5gxc" path="res://Assets/Audio/guns/shotgun fire 2 (loud).wav" id="5_q5spk"]
+[ext_resource type="AudioStream" uid="uid://fgxelafj8dr" path="res://Assets/Audio/guns/smg fire 2 (loud).wav" id="7_3jmyp"]
+[ext_resource type="AudioStream" uid="uid://dksdai4stcva1" path="res://Assets/Audio/guns/pistol fire 2.wav" id="7_cn25y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqtrr"]
 size = Vector2(123.5, 123)
@@ -26,6 +31,46 @@ texture = ExtResource("2_kf2x3")
 [node name="Components" type="Node2D" parent="."]
 
 [node name="Guns" type="Node2D" parent="Components"]
+
+[node name="Shotgun" type="Node2D" parent="Components/Guns"]
+script = ExtResource("4_v54ub")
+ammo_per_shot = 3
+spread_angle = 5.0
+shooter_type = "player"
+sound = ExtResource("5_q5spk")
+
+[node name="Normal" type="Node2D" parent="Components/Guns"]
+z_index = -1
+script = ExtResource("5_j2y77")
+fire_rate = 0.4
+shooter_type = "player"
+sound = ExtResource("7_cn25y")
+
+[node name="MachineGun" type="Node2D" parent="Components/Guns"]
+script = ExtResource("5_j2y77")
+fire_rate = 0.001
+shooter_type = "player"
+sound = ExtResource("7_3jmyp")
+
+[node name="Shotgun2" type="Node2D" parent="Components/Guns"]
+script = ExtResource("4_v54ub")
+ammo_per_shot = 3
+spread_angle = 5.0
+shooter_type = "player"
+sound = ExtResource("5_q5spk")
+
+[node name="Normal2" type="Node2D" parent="Components/Guns"]
+z_index = -1
+script = ExtResource("5_j2y77")
+fire_rate = 0.4
+shooter_type = "player"
+sound = ExtResource("7_cn25y")
+
+[node name="MachineGun2" type="Node2D" parent="Components/Guns"]
+script = ExtResource("5_j2y77")
+fire_rate = 0.001
+shooter_type = "player"
+sound = ExtResource("7_3jmyp")
 
 [node name="PowerUps" type="HBoxContainer" parent="Components"]
 anchors_preset = 15

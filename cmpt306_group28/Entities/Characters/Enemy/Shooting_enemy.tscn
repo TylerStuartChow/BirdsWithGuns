@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://bsv7tj3hjkayy"]
+[gd_scene load_steps=7 format=3 uid="uid://bsv7tj3hjkayy"]
 
 [ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
-[ext_resource type="PackedScene" uid="uid://ctj8k33i2nq5o" path="res://Power-ups/Guns/Bullet/Bullet.tscn" id="2_ki6ib"]
+[ext_resource type="Script" path="res://Power-ups/Guns/Scripts/NormalGun.gd" id="3_nhlp5"]
+[ext_resource type="AudioStream" uid="uid://cfo0rune5gxc" path="res://Assets/Audio/guns/shotgun fire 2 (loud).wav" id="4_48x17"]
 [ext_resource type="PackedScene" uid="uid://djnbjxpdf5nwg" path="res://Entities/Characters/Enemy/MovementPatterns/RandomYPattern.tscn" id="4_is65w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
@@ -11,8 +12,7 @@ size = Vector2(106, 98)
 [node name="Shooting_enemy" type="CharacterBody2D" groups=["enemies"]]
 collision_mask = 3
 script = ExtResource("1_2o63d")
-difficulty = 2
-bullet_path = ExtResource("2_ki6ib")
+difficulty = 3
 is_shooting = true
 health = 20
 
@@ -29,6 +29,13 @@ texture = ExtResource("1_0bhy7")
 [node name="Components" type="Node2D" parent="."]
 
 [node name="Guns" type="Node2D" parent="Components"]
+
+[node name="Normal" type="Node2D" parent="Components/Guns"]
+z_index = -1
+script = ExtResource("3_nhlp5")
+bullet_speed = 700.0
+shooter_type = "enemy"
+sound = ExtResource("4_48x17")
 
 [node name="Path" type="Node2D" parent="Components"]
 
