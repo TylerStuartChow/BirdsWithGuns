@@ -14,6 +14,9 @@ collision_mask = 3
 script = ExtResource("1_2o63d")
 difficulty = 3
 is_shooting = true
+powerUpChance = 25
+gunChance = 75
+gunDrop = 2
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -42,9 +42,9 @@ func _on_body_entered(body):
 			play_sound(enemy_hit_sound)
 			emit_signal("hit_enemy", body)
 			queue_free()  # Remove the bullet
-		elif body.is_in_group("player") and shooter == "enemy":
+		elif (body is Player) and shooter == "enemy":
 			play_sound(player_hit_sound)
-			body.health-=1
+			body.Hit(1)
 			queue_free()
 
 func play_sound(sound: AudioStream):
