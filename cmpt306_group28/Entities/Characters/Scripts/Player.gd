@@ -21,8 +21,10 @@ var fire_rate: float = 0.2
 var fire_timer: float = 0.0
 var facing_direction = Vector2.RIGHT
 
-
-
+var isInvincible: bool = false
+var invincibleTimer: float = 0.0
+var invincibleBlinkTimer: float = 0.0
+@export var invincibilityStartTime: float
 
 func _ready() -> void:
 	Gamemanager.player = self
@@ -67,6 +69,36 @@ func _physics_process(delta: float) -> void:
 		
 	
 	RunPowerUps(delta)
+	
+
+
+
+func _process(delta: float) -> void:
+	if isInvincible:
+		invincibleTimer -= delta
+		invincibleBlinkTimer -= delta
+		
+		if (invincibleTimer < 0):
+			isInvincible = false
+			$Visual.visible = true
+		else:
+			
+			#sprite will blink to show invincibility
+			if invincibleBlinkTimer <= 0:
+				
+				#blink fast when it is about to run out
+				if invincibleTimer <= 0.5:
+					invincibleBlinkTimer = 0.1
+				else:	
+					invincibleBlinkTimer = 0.25
+				
+				#visually blinking
+				if $Visual.visible:
+					$Visual.visible = false
+				else:
+					$Visual.visible = true
+			
+
 
 #shoot function for the player
 func shoot():
@@ -103,9 +135,14 @@ func off_screen():
 		position.y = 0
 
 func Hit(damage: int):
-	health -= damage
-	if health <= 0:
-		Die()
+	if !isInvincible:
+		health -= damage
+		if health <= 0:
+			Die()
+		
+		isInvincible = true
+		invincibleTimer = invincibilityStartTime
+	
 
 #The Player-specific implementation of the Die() function.
 func Die():

@@ -17,6 +17,7 @@ collision_layer = 8
 collision_mask = 2
 script = ExtResource("1_ea4n4")
 difficulty = 2
+is_shooting = null
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
