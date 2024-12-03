@@ -2,7 +2,7 @@ extends Weapon
 
 func _process(delta: float):
 	if fire_timer > 0:
-		fire_timer -= delta
+		fire_timer -= delta * fire_rate_mod
 
 func shoot(position: Vector2, direction: Vector2):
 	if fire_timer > 0:

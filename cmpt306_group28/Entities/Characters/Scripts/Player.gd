@@ -7,18 +7,17 @@ class_name Player
 @onready var gun_node = $Components/Guns
 @onready var powerUp_node = $Components/PowerUps
 
-var JUMP: float = -1000
+var JUMP: float = -750
+var defaultJump: float 
 var GRAVITY: float = 50
+var defaultGravity: float
 var MAX_VELOCITY: float = 600
 
 var is_jumping: bool
 var is_floating: bool
 
 #shooting related vars
-#@export var bullet_path: PackedScene
 const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
-var fire_rate: float = 0.2
-var fire_timer: float = 0.0
 var facing_direction = Vector2.RIGHT
 
 var isInvincible: bool = false
@@ -27,6 +26,9 @@ var invincibleBlinkTimer: float = 0.0
 @export var invincibilityStartTime: float
 
 func _ready() -> void:
+	defaultGravity = GRAVITY
+	defaultJump = JUMP
+	
 	Gamemanager.player = self
 	
 	is_jumping = false
@@ -60,13 +62,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_collide(velocity * delta)
 	
-	#code for the rate of shooting
-	fire_timer -= delta
-	if fire_timer <= 0:
-		cur_weapon.shoot(global_position, Vector2. RIGHT)
-		
-		fire_timer = fire_rate
-		
+	cur_weapon.shoot(global_position, Vector2. RIGHT)
 	
 	RunPowerUps(delta)
 	
@@ -97,20 +93,16 @@ func _process(delta: float) -> void:
 					$Visual.visible = false
 				else:
 					$Visual.visible = true
-			
 
 
-#shoot function for the player
-func shoot():
-	if cur_weapon:  # Check if the player has an equipped weapon
-		cur_weapon.shoot(global_position, facing_direction)
 
 #signal that adds 1 to the score when a bullet hits an enemy
 func _on_bullet_hit(enemy):
 	Gamemanager.score += 1
 	enemy.Die()
 
-#TODO: Add functionality for powerups.
+
+
 func SpawnPowerUps(powerup: PackedScene):
 	#Create an instance of the PowerUp and connect it to the player so that it can modify it.
 	var powerupInstance = powerup.instantiate()
@@ -127,6 +119,12 @@ func RunPowerUps(delta: float):
 
 func SwitchGuns(gun: Gunlist.GUN):
 	cur_weapon = gun_node.get_child(gun)
+	
+#Changes the fire rate of guns
+func SpeedUpGuns(amount: float):
+	for child in gun_node.get_children():
+		if child is Weapon:
+			child.fire_rate_mod = amount
 
 func off_screen():
 	if position.y >= 750:

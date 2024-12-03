@@ -11,10 +11,11 @@ const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
 @export var sound: AudioStream
 
 var fire_timer: float = 0.0
+var fire_rate_mod: float = 1.0
 
 func _process(delta: float) -> void:
 	if fire_timer > 0:
-		fire_timer -= delta
+		fire_timer -= delta * fire_rate_mod
 
 func shoot(position: Vector2, direction: Vector2):
 	if fire_timer > 0:

@@ -14,8 +14,8 @@ collision_mask = 3
 script = ExtResource("1_2o63d")
 difficulty = 3
 is_shooting = true
-powerUpChance = 25
-gunChance = 75
+powerUpChance = 75
+gunChance = 25
 gunDrop = 2
 health = 20
 

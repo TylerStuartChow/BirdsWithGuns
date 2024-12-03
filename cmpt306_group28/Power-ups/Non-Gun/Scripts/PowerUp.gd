@@ -37,5 +37,4 @@ func ActivatePowerUp():
 	pass
 	
 func Destroy():
-	print("PowerUpDestroyed")
 	queue_free()
