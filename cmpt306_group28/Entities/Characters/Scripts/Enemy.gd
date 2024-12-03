@@ -34,17 +34,25 @@ var facing_direction = Vector2.LEFT
 var explotion_timer: int = 1
 
 var player: Player = null
-#var follow_speed = 100
-#var timer = 0
-#var linger = 3
 var move_speed = 100
-#var rush_speed = 10
 var is_rushing: bool
 
 #vars for exploding enemy
 var explosion_rad = Vector2(5,5)
 var explosion_spd = 0.1
 var explosion_linger=0.5
+
+#------------------For drops
+@export var powerUpChance: int = 0
+@export var gunChance: int = 0
+
+const powerUp_path = preload("res://Power-ups/Non-Gun/Collectable.tscn")
+const gunDrop_path = preload("res://Power-ups/Guns/GunCollectable.tscn")
+
+@export var gunDrop: Gunlist.GUN = Gunlist.GUN.PISTOL
+
+
+
 
 func _ready() -> void:
 	#Gets the reference of the player from the GameManager Singleton
@@ -110,7 +118,7 @@ func _physics_process(delta: float) -> void:
 			blow_up()
 			
 			
-	
+	#if it's an enemy that can shoot.
 	if is_shooting:
 		fire_timer -= delta
 		if fire_timer <= 0:
@@ -121,12 +129,12 @@ func is_off_screen() -> bool:
 	var viewport_rect = get_viewport_rect()
 	return !viewport_rect.has_point(global_position)
 
-func shoot():
-	if cur_weapon:
-		# Use the weapon's shoot method, passing the enemy's position and direction
-		cur_weapon.shoot(global_position, -Vector2.RIGHT)  # Enemies shoot left
-	else:
-		print("Enemy has no weapon equipped!")
+#func shoot():
+	#if cur_weapon:
+		## Use the weapon's shoot method, passing the enemy's position and direction
+		#cur_weapon.shoot(global_position, -Vector2.RIGHT)  # Enemies shoot left
+	#else:
+		#print("Enemy has no weapon equipped!")
 
 
 func move(delta: float):
@@ -159,8 +167,36 @@ func blow_up():
 func hit_player():
 	print("collision")
 	Die()
-	player.health-=1
-	print(player.health)
+	player.Hit(1)
 
 func Die():
+	powerUpChance = clampi(powerUpChance, 0, 100)
+	gunChance = clampi(gunChance, 0 , 100)
+	
+	#Just in case the chance is somehow set to greater than 100.
+	if ((powerUpChance + gunChance) > 100):
+		powerUpChance = 50
+		gunChance = 50
+	
+	var rand = RandomNumberGenerator.new()
+	var rng = rand.randi_range(0, 100)
+	
+	#Determines if the enemy should spawn a powerUp or a gun.
+	if (rng <= powerUpChance):
+		SpawnPowerUp()
+	elif (rng <= (powerUpChance + gunChance)):
+		SpawnGun()
+	
 	queue_free()
+	
+func SpawnPowerUp():
+	#Spawn a power up collectable on Enemy's position.
+	var powerUp: collectable = powerUp_path.instantiate()
+	powerUp.position = position
+	get_tree().current_scene.call_deferred("add_child", powerUp)
+func SpawnGun():
+	#Spawn a gun collectable on Enemy's position
+	var gun:Gun_Collectable = gunDrop_path.instantiate()
+	gun.position = position
+	gun.type = gunDrop
+	get_tree().current_scene.call_deferred("add_child", gun)

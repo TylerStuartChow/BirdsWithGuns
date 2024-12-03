@@ -19,6 +19,11 @@ config/icon="res://Assets/Visual/icon.svg"
 
 Gamemanager="*res://Level/Singletons/GAMEMANAGER.gd"
 PowerUpList="*res://Level/Singletons/power_up_list.tscn"
+Gunlist="*res://Level/Singletons/GUNLIST.gd"
+
+[display]
+
+window/stretch/mode="viewport"
 
 [editor]
 
