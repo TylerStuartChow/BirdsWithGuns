@@ -152,4 +152,5 @@ func Hit(damage: int):
 func Die():
 	if background_music:
 		background_music.stop()
+		#background_music.stream = null
 	Gamemanager.game_over()

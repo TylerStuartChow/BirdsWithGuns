@@ -99,7 +99,3 @@ power_up_sound = ExtResource("11_2k7e5")
 [node name="Collectable4" parent="." instance=ExtResource("8_vmmk5")]
 position = Vector2(765, 259)
 power_up_sound = ExtResource("11_2k7e5")
-
-[node name="Audio" type="Node2D" parent="."]
-
-[node name="PowerUpSound" type="AudioStreamPlayer2D" parent="Audio"]
