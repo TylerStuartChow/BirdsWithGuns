@@ -39,18 +39,19 @@ func is_off_screen() -> bool:
 func _on_body_entered(body):
 	if ready_to_collide:
 		if body.is_in_group("enemies") and shooter == "player":
-			play_sound(enemy_hit_sound)
+			play_sound(enemy_hit_sound, -5)
 			emit_signal("hit_enemy", body)
 			queue_free()  # Remove the bullet
 		elif (body is Player) and shooter == "enemy":
-			play_sound(player_hit_sound)
+			play_sound(player_hit_sound, -10)
 			body.Hit(1)
 			queue_free()
 
-func play_sound(sound: AudioStream):
+func play_sound(sound: AudioStream, volume_db: float = 0.0):
 	if sound:
 		var audio_player = AudioStreamPlayer.new()
 		audio_player.stream = sound
+		audio_player.volume_db = volume_db
 		get_tree().current_scene.add_child(audio_player)  # Add to the bullet node temporarily
 		audio_player.play()
 		audio_player.connect("finished", Callable(audio_player, "queue_free"))

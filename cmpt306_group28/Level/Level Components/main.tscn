@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=12 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c3epdkr7r2l5r" path="res://Power-ups/Non-Gun/Collectable.tscn" id="8_vmmk5"]
 [ext_resource type="PackedScene" uid="uid://dovd13dpco5ut" path="res://Entities/Characters/Enemy/Shotgun_enemy.tscn" id="9_yic5e"]
 [ext_resource type="PackedScene" uid="uid://w3xyn50yqele" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
+[ext_resource type="AudioStream" uid="uid://bdxet6oyvgy6a" path="res://Assets/Audio/general/pickup 1.wav" id="11_2k7e5"]
 
 [node name="Main" type="Node2D"]
 
@@ -85,12 +86,20 @@ position = Vector2(578, 328)
 
 [node name="Collectable" parent="." instance=ExtResource("8_vmmk5")]
 position = Vector2(458, 232)
+power_up_sound = ExtResource("11_2k7e5")
 
 [node name="Collectable2" parent="." instance=ExtResource("8_vmmk5")]
 position = Vector2(540, 397)
+power_up_sound = ExtResource("11_2k7e5")
 
 [node name="Collectable3" parent="." instance=ExtResource("8_vmmk5")]
 position = Vector2(608, 278)
+power_up_sound = ExtResource("11_2k7e5")
 
 [node name="Collectable4" parent="." instance=ExtResource("8_vmmk5")]
 position = Vector2(765, 259)
+power_up_sound = ExtResource("11_2k7e5")
+
+[node name="Audio" type="Node2D" parent="."]
+
+[node name="PowerUpSound" type="AudioStreamPlayer2D" parent="Audio"]

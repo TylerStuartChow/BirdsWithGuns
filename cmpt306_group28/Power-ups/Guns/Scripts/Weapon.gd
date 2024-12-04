@@ -9,6 +9,7 @@ const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
 @export var spread_angle: float = 0.0  # Spread angle in degrees (for shotgun-like weapons)
 @export var shooter_type: String # "player" or "enemy"
 @export var sound: AudioStream
+@export var soundVolume: int
 
 var fire_timer: float = 0.0
 var fire_rate_mod: float = 1.0
@@ -44,6 +45,7 @@ func play_sound():
 	if sound:
 		var audio_player = AudioStreamPlayer.new()
 		audio_player.stream = sound
+		audio_player.volume_db = soundVolume
 		add_child(audio_player)
 		audio_player.play()
 		audio_player.connect("finished", Callable(audio_player, "queue_free"))

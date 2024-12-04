@@ -8,8 +8,7 @@ var powerUpScene: PackedScene
 var powerup: PowerUp
 
 var timer: float = 20
-
-
+@export var power_up_sound: AudioStream
 
 
 func _ready() -> void:
@@ -43,6 +42,18 @@ func get_speed() -> int:
 #When the player enters the area it will spawn the powerUp in the player.
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
+		var audio_player = AudioStreamPlayer.new()
+		audio_player.stream = power_up_sound
 		print("Entered!")
 		body.SpawnPowerUps(powerUpScene)
 		queue_free()
+
+func play_sound(sound: AudioStream):
+	if sound:
+		print("sound emitted")
+		var audio_player = AudioStreamPlayer.new()
+		audio_player.stream = sound
+		audio_player.volume_db = 100
+		add_child(audio_player)
+		audio_player.play()
+		audio_player.connect("finished", Callable(audio_player, "queue_free"))

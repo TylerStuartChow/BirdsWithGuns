@@ -6,6 +6,8 @@ class_name Player
 
 @onready var gun_node = $Components/Guns
 @onready var powerUp_node = $Components/PowerUps
+@onready var background_music = $Components/Audio/BackgroundMusic
+@onready var wing_flap = $Components/Audio/WingFlap
 
 var JUMP: float = -750
 var defaultJump: float 
@@ -28,6 +30,9 @@ var invincibleBlinkTimer: float = 0.0
 func _ready() -> void:
 	defaultGravity = GRAVITY
 	defaultJump = JUMP
+	
+	if background_music:
+		background_music.play()
 	
 	Gamemanager.player = self
 	
@@ -57,6 +62,7 @@ func _physics_process(delta: float) -> void:
 	off_screen()
 	
 	if Input.is_action_just_pressed("Jump"):
+		wing_flap.play()
 		is_jumping = true
 		is_floating = false
 
@@ -144,4 +150,6 @@ func Hit(damage: int):
 
 #The Player-specific implementation of the Die() function.
 func Die():
+	if background_music:
+		background_music.stop()
 	Gamemanager.game_over()

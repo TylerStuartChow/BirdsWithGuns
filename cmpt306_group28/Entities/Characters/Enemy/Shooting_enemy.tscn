@@ -40,6 +40,7 @@ fire_rate = 0.75
 bullet_speed = 700.0
 shooter_type = "enemy"
 sound = ExtResource("4_48x17")
+soundVolume = -6
 
 [node name="Path" type="Node2D" parent="Components"]
 

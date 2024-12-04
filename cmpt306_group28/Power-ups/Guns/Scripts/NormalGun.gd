@@ -25,6 +25,7 @@ func play_sound():
 	if sound:
 		var audio_player = AudioStreamPlayer.new()
 		audio_player.stream = sound
+		audio_player.volume_db = soundVolume
 		add_child(audio_player)
 		audio_player.play()
 		audio_player.seek(0.39)

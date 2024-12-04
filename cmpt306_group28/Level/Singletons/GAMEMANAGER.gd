@@ -11,9 +11,9 @@ var player: Player
 var is_game_started: bool = false
 var is_game_over: bool = false
 
-
 func _ready() -> void:
 	# running anything that should only run once
+
 	LoadFile()
 	
 
@@ -33,6 +33,11 @@ func game_start():
 func game_over():
 	is_game_over=true
 	print("GAME OVER")
+	
+	var audio_player = AudioStreamPlayer.new()
+	audio_player.stream = preload("res://Assets/Audio/music/retro track 2.wav")
+	add_child(audio_player)  # Add the audio player to the current node
+	audio_player.play()  # Play the sound
 	
 	#updating the high score and score
 	if score > highScore: 
