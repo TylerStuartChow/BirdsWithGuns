@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://bv5ikna225gyj" path="res://Assets/Audio/bird/wing flap 2.wav" id="10_yuawn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqtrr"]
-size = Vector2(63.5, 33)
+size = Vector2(63.5, 57)
 
 [sub_resource type="Animation" id="Animation_jbb46"]
 resource_name = "Fly"
@@ -129,7 +129,7 @@ invincibilityStartTime = 2.0
 health = 90
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0.25, -0.5)
+position = Vector2(0.25, 11.5)
 shape = SubResource("RectangleShape2D_gqtrr")
 
 [node name="Visual" type="Node2D" parent="." node_paths=PackedStringArray("player")]
