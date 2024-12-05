@@ -1,27 +1,73 @@
-[gd_scene load_steps=5 format=3 uid="uid://d1rhuel8lhirs"]
+[gd_scene load_steps=8 format=3 uid="uid://d1rhuel8lhirs"]
 
-[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
+[ext_resource type="Texture2D" uid="uid://kln1yvy6rstb" path="res://Assets/Visual/Enemy/Falcon.png" id="2_st736"]
 [ext_resource type="PackedScene" uid="uid://ii4fw4qjnloc" path="res://Entities/Characters/Enemy/MovementPatterns/FollowAndRushPattern.tscn" id="4_63k7w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
-size = Vector2(106, 98)
+size = Vector2(106, 56)
+
+[sub_resource type="Animation" id="Animation_nthd4"]
+resource_name = "Idle"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Placeholder:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_54m2u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Placeholder:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0vtdi"]
+_data = {
+"Idle": SubResource("Animation_nthd4"),
+"RESET": SubResource("Animation_54m2u")
+}
 
 [node name="Rushing_enemy" type="CharacterBody2D" groups=["enemies"]]
 collision_mask = 3
 script = ExtResource("1_2o63d")
 difficulty = 1
-is_shooting = null
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_x8ave")
 
 [node name="Visual" type="Node2D" parent="."]
-scale = Vector2(0.75, 0.75)
+scale = Vector2(1.5, 1.5)
 
 [node name="Placeholder" type="Sprite2D" parent="Visual"]
-texture = ExtResource("1_0bhy7")
+texture = ExtResource("2_st736")
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
+libraries = {
+"": SubResource("AnimationLibrary_0vtdi")
+}
+autoplay = "Idle"
+speed_scale = 2.5
 
 [node name="Components" type="Node2D" parent="."]
 

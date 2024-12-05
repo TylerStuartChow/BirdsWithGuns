@@ -1,13 +1,51 @@
-[gd_scene load_steps=7 format=3 uid="uid://bsv7tj3hjkayy"]
+[gd_scene load_steps=10 format=3 uid="uid://bsv7tj3hjkayy"]
 
-[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="1_0bhy7"]
 [ext_resource type="Script" path="res://Entities/Characters/Scripts/Enemy.gd" id="1_2o63d"]
+[ext_resource type="Texture2D" uid="uid://dqnpbrs53oc2s" path="res://Assets/Visual/Enemy/BrownBird.png" id="2_idlci"]
 [ext_resource type="Script" path="res://Power-ups/Guns/Scripts/NormalGun.gd" id="3_nhlp5"]
 [ext_resource type="AudioStream" uid="uid://cfo0rune5gxc" path="res://Assets/Audio/guns/shotgun fire 2 (loud).wav" id="4_48x17"]
 [ext_resource type="PackedScene" uid="uid://djnbjxpdf5nwg" path="res://Entities/Characters/Enemy/MovementPatterns/RandomYPattern.tscn" id="4_is65w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8ave"]
-size = Vector2(106, 98)
+size = Vector2(128, 56)
+
+[sub_resource type="Animation" id="Animation_g0d2n"]
+resource_name = "Idle"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Placeholder:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_scoa0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Placeholder:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eni07"]
+_data = {
+"Idle": SubResource("Animation_g0d2n"),
+"RESET": SubResource("Animation_scoa0")
+}
 
 [node name="Shooting_enemy" type="CharacterBody2D" groups=["enemies"]]
 collision_mask = 3
@@ -20,18 +58,30 @@ gunDrop = 2
 health = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_x8ave")
 one_way_collision = true
 
 [node name="Visual" type="Node2D" parent="."]
-scale = Vector2(0.75, 0.75)
+scale = Vector2(1.5, 1.5)
 
 [node name="Placeholder" type="Sprite2D" parent="Visual"]
-texture = ExtResource("1_0bhy7")
+scale = Vector2(2, 2)
+texture = ExtResource("2_idlci")
+flip_h = true
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
+libraries = {
+"": SubResource("AnimationLibrary_eni07")
+}
+autoplay = "Idle"
+speed_scale = 2.5
 
 [node name="Components" type="Node2D" parent="."]
 
 [node name="Guns" type="Node2D" parent="Components"]
+position = Vector2(-24, 32)
 
 [node name="Normal" type="Node2D" parent="Components/Guns"]
 z_index = -1

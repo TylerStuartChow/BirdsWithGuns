@@ -27,6 +27,8 @@ var current_destination: int
 var path_wait: float
 var is_waiting: bool
 
+var play_explosion: bool = false
+
 
 var fire_rate: float = 1.0
 var fire_timer: float = fire_rate
@@ -122,7 +124,7 @@ func _physics_process(delta: float) -> void:
 	if is_shooting:
 		fire_timer -= delta
 		if fire_timer <= 0:
-			cur_weapon.shoot(global_position, -Vector2. RIGHT)
+			cur_weapon.shoot(gun_node.global_position, -Vector2. RIGHT)
 			fire_timer = fire_rate
 
 func is_off_screen() -> bool:
@@ -146,10 +148,12 @@ func blow_up():
 	if $Area2D.overlaps_body(player):
 		$CollisionShape2D.disabled = true
 		$Area2D/CollisionShape2D.disabled=true
-		player.health-=1
+		player.Hit(1)
 	
 	#play_sound()
 	
+	if !play_explosion:
+		$Visual/AnimationPlayer.play("BlowUp")
 	self.scale = self.scale.cubic_interpolate(explosion_rad,self.scale,explosion_rad,explosion_spd)
 	if self.scale.distance_to(explosion_rad)<explosion_linger:
 		Die()
