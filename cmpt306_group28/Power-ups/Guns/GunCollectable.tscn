@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cfyqw741nd8s7"]
+[gd_scene load_steps=6 format=3 uid="uid://c0sh57fo2sa1u"]
 
 [ext_resource type="Script" path="res://Power-ups/Guns/Scripts/gun_collectable.gd" id="1_uy0pq"]
 [ext_resource type="Texture2D" uid="uid://dxrytn0jur63i" path="res://Assets/Visual/PowerUps/Deagle.png" id="2_aiold"]
