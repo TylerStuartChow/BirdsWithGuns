@@ -16,6 +16,7 @@ func _ready() -> void:
 	#position.x = get_parent().get_parent().get_parent().position.x
 	#Maybe change it so that it moves from where it spawns until it's within inside the screen.
 	randomY()
+	super._ready()
 
 func _physics_process(delta: float) -> void:
 	timer += delta

@@ -21,6 +21,11 @@ var is_floating: bool
 #shooting related vars
 const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
 var facing_direction = Vector2.RIGHT
+var gun_index: int = 0
+
+#How long you have the guns for.
+@export var default_gun_time: float = 10
+var gun_time: float = 10
 
 var isInvincible: bool = false
 var invincibleTimer: float = 0.0
@@ -41,7 +46,7 @@ func _ready() -> void:
 	is_floating = true
 	if gun_node.get_child_count() > 0:
 		#This is just an enum from the GunList autoload. It just equals 0, so the first gun
-		cur_weapon = gun_node.get_child(Gunlist.GUN.PISTOL)
+		cur_weapon = gun_node.get_child(gun_index)
 		print("Equipped weapon:", cur_weapon)
 	else:
 		print("No weapons found in gun_node!")
@@ -50,6 +55,10 @@ func _ready() -> void:
 	
 
 func _physics_process(delta: float) -> void:
+	gun_time -= delta
+	if gun_time <= 0:
+		SwitchGuns(Gunlist.GUN.PISTOL)
+	
 	if !is_floating:
 		velocity.y += GRAVITY
 		
@@ -68,7 +77,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_collide(velocity * delta)
 	
-	cur_weapon.shoot(global_position, Vector2. RIGHT)
+	cur_weapon.shoot(gun_node.global_position, Vector2. RIGHT)
 	
 	RunPowerUps(delta)
 	
@@ -124,7 +133,9 @@ func RunPowerUps(delta: float):
 			child.Execute(delta)
 
 func SwitchGuns(gun: Gunlist.GUN):
-	cur_weapon = gun_node.get_child(gun)
+	gun_index = gun
+	cur_weapon = gun_node.get_child(gun_index)
+	gun_time = default_gun_time
 	
 #Changes the fire rate of guns
 func SpeedUpGuns(amount: float):
@@ -146,7 +157,6 @@ func Hit(damage: int):
 		
 		isInvincible = true
 		invincibleTimer = invincibilityStartTime
-	
 
 #The Player-specific implementation of the Die() function.
 func Die():

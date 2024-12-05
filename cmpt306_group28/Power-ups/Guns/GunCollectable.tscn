@@ -1,15 +1,16 @@
-[gd_scene load_steps=5 format=3 uid="uid://cfyqw741nd8s7"]
+[gd_scene load_steps=6 format=3 uid="uid://cfyqw741nd8s7"]
 
 [ext_resource type="Script" path="res://Power-ups/Guns/Scripts/gun_collectable.gd" id="1_uy0pq"]
-[ext_resource type="Texture2D" uid="uid://bf400fh4pfdss" path="res://Assets/Visual/PowerUps/HeartPowerUp.png" id="2_j7jxv"]
-[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="3_v5seb"]
+[ext_resource type="Texture2D" uid="uid://dxrytn0jur63i" path="res://Assets/Visual/PowerUps/Deagle.png" id="2_aiold"]
+[ext_resource type="Texture2D" uid="uid://yu3u0dvsb713" path="res://Assets/Visual/PowerUps/MachineGun.png" id="3_cwkb8"]
+[ext_resource type="Texture2D" uid="uid://cwr20nvfiuqd5" path="res://Assets/Visual/PowerUps/Shotgun.png" id="4_ahsk3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qwrqy"]
 radius = 32.0
 
 [node name="Collectable" type="Area2D"]
 script = ExtResource("1_uy0pq")
-textures = Array[Texture2D]([ExtResource("2_j7jxv"), ExtResource("3_v5seb"), ExtResource("3_v5seb")])
+textures = Array[Texture2D]([ExtResource("2_aiold"), ExtResource("3_cwkb8"), ExtResource("4_ahsk3")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_qwrqy")
