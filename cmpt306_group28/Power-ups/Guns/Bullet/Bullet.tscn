@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://ctj8k33i2nq5o"]
 
-[ext_resource type="Texture2D" uid="uid://bfblx45ofm23w" path="res://Power-ups/Guns/Scripts/circle.png" id="1_0wsgw"]
 [ext_resource type="Script" path="res://Power-ups/Guns/Scripts/Bullet.gd" id="1_pbgng"]
 [ext_resource type="AudioStream" uid="uid://bxsxdogpgvgji" path="res://Assets/Audio/general/hit 3.wav" id="2_ep40m"]
 [ext_resource type="AudioStream" uid="uid://dyb6tb6a0c6ms" path="res://Assets/Audio/general/hit 1.wav" id="3_qs83g"]
+[ext_resource type="Texture2D" uid="uid://df3yo5cq0qi7k" path="res://Assets/Visual/PowerUps/Bullet.png" id="4_woif1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ehyjg"]
 radius = 9.0
@@ -20,7 +20,7 @@ player_hit_sound = ExtResource("3_qs83g")
 shape = SubResource("CircleShape2D_ehyjg")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("1_0wsgw")
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_woif1")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

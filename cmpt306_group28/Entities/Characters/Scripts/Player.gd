@@ -147,8 +147,7 @@ func off_screen():
 	if position.y >= 640:
 		Hit(1)
 		is_jumping = true
-	if position.y <=0:
-		Hit(1)
+	if position.y <0:
 		position.y = 0
 
 func Hit(damage: int):

@@ -1,42 +1,16 @@
-[gd_scene load_steps=14 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=15 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/tutorial_and_end.gd" id="2_ubmy3"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/EnemySpawner.gd" id="3_7ba2e"]
 [ext_resource type="PackedScene" uid="uid://bsv7tj3hjkayy" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_cbyl4"]
+[ext_resource type="PackedScene" uid="uid://duglj2v0ecaav" path="res://Level/Level Components/background.tscn" id="4_j5wpi"]
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
 [ext_resource type="PackedScene" uid="uid://d1rhuel8lhirs" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="5_p7kep"]
 [ext_resource type="PackedScene" uid="uid://dovd13dpco5ut" path="res://Entities/Characters/Enemy/Shotgun_enemy.tscn" id="9_yic5e"]
 [ext_resource type="PackedScene" uid="uid://w3xyn50yqele" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/Camera.gd" id="10_iv4ba"]
-
-[sub_resource type="Animation" id="Animation_s2klb"]
-resource_name = "Shake"
-length = 0.500008
-step = 0.0833333
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Camera2D:offset:x")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 10, -0.25, 0, 0.25, 0, -10, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Camera2D:offset:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -5, -0.25, 0, 0.25, 0, 5, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5)
-}
 
 [sub_resource type="Animation" id="Animation_ww55c"]
 length = 0.001
@@ -61,6 +35,33 @@ tracks/1/keys = {
 "handle_modes": PackedInt32Array(0),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_s2klb"]
+resource_name = "Shake"
+length = 0.500008
+step = 0.0833333
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 4, -0.25, 0, 0.25, 0, -4, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:offset:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5)
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3rb7o"]
@@ -107,25 +108,29 @@ offset_top = 287.0
 offset_bottom = -268.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 60
 text = "Press Space to start"
 horizontal_alignment = 1
 script = ExtResource("2_ubmy3")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="UI"]
-layer = -1
-
-[node name="ColorRect" type="ColorRect" parent="UI/CanvasLayer"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -352.0
-offset_top = -110.0
-offset_right = 352.0
-offset_bottom = 112.0
+[node name="ColorRect" type="ColorRect" parent="UI/tutorial_and_end"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -45.5
+offset_right = 360.0
+offset_bottom = 46.5
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.213377, 0.374174, 0.430941, 1)
+color = Color(0, 0, 0, 0.196078)
+
+[node name="Background" parent="." instance=ExtResource("4_j5wpi")]
 
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
 position = Vector2(128, 344)
@@ -142,7 +147,7 @@ gruntEnemy = ExtResource("3_cbyl4")
 enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("3_cbyl4"), ExtResource("10_5tey6"), ExtResource("9_yic5e")])
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(578, 328)
+position = Vector2(576, 324)
 script = ExtResource("10_iv4ba")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera2D"]
