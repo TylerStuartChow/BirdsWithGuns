@@ -10,6 +10,7 @@ var player: Player
 
 func _ready() -> void:
 	player = Gamemanager.player
+	super._ready()
 
 func _physics_process(delta: float) -> void:
 	timer += delta
