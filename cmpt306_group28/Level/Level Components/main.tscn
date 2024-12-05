@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=16 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dovd13dpco5ut" path="res://Entities/Characters/Enemy/Shotgun_enemy.tscn" id="9_yic5e"]
 [ext_resource type="PackedScene" uid="uid://w3xyn50yqele" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/Camera.gd" id="10_iv4ba"]
+[ext_resource type="Texture2D" uid="uid://cgtrywkw8ovtd" path="res://Assets/Visual/icon.svg" id="12_1f3k5"]
 
 [sub_resource type="Animation" id="Animation_ww55c"]
 length = 0.001
@@ -155,3 +156,11 @@ root_node = NodePath("../..")
 libraries = {
 "": SubResource("AnimationLibrary_3rb7o")
 }
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+process_mode = 3
+auto_translate_mode = 1
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(9, 5.20313)
+texture_normal = ExtResource("12_1f3k5")
+action = "Jump"

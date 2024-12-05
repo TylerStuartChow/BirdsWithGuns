@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 	else:
 		$ColorRect.visible = true
 	
-	if Input.is_action_just_pressed("ui_select"):
+	if Input.is_action_just_pressed("Jump"):
 		text = ""
 		if timer > 0:
 			text = "Press Spacebar to flap"
@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 		get_tree().paused=false
 	if Gamemanager.is_game_over:
 		text = "Game over"
-		if Input.is_action_just_pressed("ui_select"):
+		if Input.is_action_just_pressed("Jump"):
 			get_tree().reload_current_scene()
 			Gamemanager.is_game_over=false
 			Gamemanager.is_game_started=false
