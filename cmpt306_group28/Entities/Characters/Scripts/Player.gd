@@ -9,7 +9,7 @@ class_name Player
 @onready var background_music = $Components/Audio/BackgroundMusic
 @onready var wing_flap = $Components/Audio/WingFlap
 
-var JUMP: float = -750
+var JUMP: float = -850
 var defaultJump: float 
 var GRAVITY: float = 50
 var defaultGravity: float

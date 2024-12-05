@@ -43,8 +43,8 @@ var explosion_spd = 0.1
 var explosion_linger=0.5
 
 #------------------For drops
-@export var powerUpChance: int = 0
-@export var gunChance: int = 0
+@export var powerUpChance: float = 2.5
+@export var gunChance: float = 2.5
 
 const powerUp_path = preload("res://Power-ups/Non-Gun/Collectable.tscn")
 const gunDrop_path = preload("res://Power-ups/Guns/GunCollectable.tscn")
@@ -170,13 +170,13 @@ func hit_player():
 	player.Hit(1)
 
 func Die():
-	powerUpChance = clampi(powerUpChance, 0, 100)
-	gunChance = clampi(gunChance, 0 , 100)
+	#powerUpChance = clampi(powerUpChance, 0, 100)
+	#gunChance = clampi(gunChance, 0 , 100)
 	
 	#Just in case the chance is somehow set to greater than 100.
-	if ((powerUpChance + gunChance) > 100):
-		powerUpChance = 50
-		gunChance = 50
+	#if ((powerUpChance + gunChance) > 100):
+		#powerUpChance = 50
+		#gunChance = 50
 	
 	var rand = RandomNumberGenerator.new()
 	var rng = rand.randi_range(0, 100)
@@ -184,7 +184,7 @@ func Die():
 	#Determines if the enemy should spawn a powerUp or a gun.
 	if (rng <= powerUpChance):
 		SpawnPowerUp()
-	elif (rng <= (powerUpChance + gunChance)):
+	elif (rng <= (powerUpChance + gunChance) and rng > powerUpChance):
 		SpawnGun()
 	
 	queue_free()

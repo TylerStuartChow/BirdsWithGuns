@@ -33,6 +33,7 @@ texture = ExtResource("2_he6qh")
 [node name="Shotgun" parent="Components/Guns" instance=ExtResource("3_mr0qi")]
 fire_rate = 2.0
 ammo_per_shot = 3
+spread_angle = 5.0
 shooter_type = "enemy"
 sound = ExtResource("4_0w3kf")
 soundVolume = -19

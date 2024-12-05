@@ -14,8 +14,6 @@ collision_mask = 3
 script = ExtResource("1_2o63d")
 difficulty = 3
 is_shooting = true
-powerUpChance = 75
-gunChance = 25
 gunDrop = 2
 health = 20
 
@@ -36,7 +34,7 @@ texture = ExtResource("1_0bhy7")
 [node name="Normal" type="Node2D" parent="Components/Guns"]
 z_index = -1
 script = ExtResource("3_nhlp5")
-fire_rate = 0.75
+fire_rate = 1.0
 bullet_speed = 700.0
 shooter_type = "enemy"
 sound = ExtResource("4_48x17")
