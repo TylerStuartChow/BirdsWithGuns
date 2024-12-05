@@ -144,12 +144,15 @@ func SpeedUpGuns(amount: float):
 			child.fire_rate_mod = amount
 
 func off_screen():
-	if position.y >= 750:
-		Die()
+	if position.y >= 640:
+		Hit(1)
+		is_jumping = true
 	if position.y <=0:
+		Hit(1)
 		position.y = 0
 
 func Hit(damage: int):
+	Gamemanager.camera_shake()
 	if !isInvincible:
 		health -= damage
 		if health <= 0:

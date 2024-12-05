@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=14 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
@@ -7,10 +7,67 @@
 [ext_resource type="PackedScene" uid="uid://bsv7tj3hjkayy" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_cbyl4"]
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
 [ext_resource type="PackedScene" uid="uid://d1rhuel8lhirs" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="5_p7kep"]
-[ext_resource type="PackedScene" uid="uid://c3epdkr7r2l5r" path="res://Power-ups/Non-Gun/Collectable.tscn" id="8_vmmk5"]
 [ext_resource type="PackedScene" uid="uid://dovd13dpco5ut" path="res://Entities/Characters/Enemy/Shotgun_enemy.tscn" id="9_yic5e"]
 [ext_resource type="PackedScene" uid="uid://w3xyn50yqele" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
-[ext_resource type="AudioStream" uid="uid://bdxet6oyvgy6a" path="res://Assets/Audio/general/pickup 1.wav" id="11_2k7e5"]
+[ext_resource type="Script" path="res://Level/Level Components/Scripts/Camera.gd" id="10_iv4ba"]
+
+[sub_resource type="Animation" id="Animation_s2klb"]
+resource_name = "Shake"
+length = 0.500008
+step = 0.0833333
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 10, -0.25, 0, 0.25, 0, -10, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:offset:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -5, -0.25, 0, 0.25, 0, 5, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_ww55c"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:offset:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3rb7o"]
+_data = {
+"RESET": SubResource("Animation_ww55c"),
+"Shake": SubResource("Animation_s2klb")
+}
 
 [node name="Main" type="Node2D"]
 
@@ -62,13 +119,16 @@ layer = -1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 2.0
+offset_left = -352.0
+offset_top = -110.0
+offset_right = 352.0
+offset_bottom = 112.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.213377, 0.374174, 0.430941, 1)
 
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
-position = Vector2(115, 348)
+position = Vector2(128, 344)
 health = 3
 
 [node name="Spawner" type="Node2D" parent="."]
@@ -83,19 +143,10 @@ enemyArray = Array[PackedScene]([ExtResource("5_p7kep"), ExtResource("3_cbyl4"),
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(578, 328)
+script = ExtResource("10_iv4ba")
 
-[node name="Collectable" parent="." instance=ExtResource("8_vmmk5")]
-position = Vector2(458, 232)
-power_up_sound = ExtResource("11_2k7e5")
-
-[node name="Collectable2" parent="." instance=ExtResource("8_vmmk5")]
-position = Vector2(540, 397)
-power_up_sound = ExtResource("11_2k7e5")
-
-[node name="Collectable3" parent="." instance=ExtResource("8_vmmk5")]
-position = Vector2(608, 278)
-power_up_sound = ExtResource("11_2k7e5")
-
-[node name="Collectable4" parent="." instance=ExtResource("8_vmmk5")]
-position = Vector2(765, 259)
-power_up_sound = ExtResource("11_2k7e5")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera2D"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_3rb7o")
+}

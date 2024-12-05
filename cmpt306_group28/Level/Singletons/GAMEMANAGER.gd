@@ -8,6 +8,7 @@ var highScore: int
 var saveFilePath = "user://SaveData" #saves the file is in user/AppData/Roaming/Godot/app_userdata/cmpt306_group28
 
 var player: Player
+var camera: GameCamera
 var is_game_started: bool = false
 var is_game_over: bool = false
 
@@ -40,6 +41,10 @@ func game_over():
 	
 	get_tree().paused = true
 	
+
+func camera_shake():
+	camera.shake()
+
 
 
 

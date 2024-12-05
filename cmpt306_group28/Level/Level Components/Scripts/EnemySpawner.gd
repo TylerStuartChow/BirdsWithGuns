@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 		var newEnemy = tempEnemy[1].instantiate()
 		prevEnemySpawnTime = time
 		
-		newEnemy.position = Vector2(1100, randf_range(10, 700))
+		newEnemy.position = Vector2(1050, randf_range(10, 700))
 		
 		get_parent().add_child(newEnemy)
 		

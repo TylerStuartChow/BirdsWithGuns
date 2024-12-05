@@ -15,7 +15,7 @@ scale = Vector2(0.75, 0.75)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_mnf4p")
-time_total = 5.0
+time_total = 3.0
 time_per_exection = 1.0
 
 [node name="TextureRect" type="TextureRect" parent="."]

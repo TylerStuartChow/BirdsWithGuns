@@ -172,10 +172,10 @@ soundVolume = -5
 
 [node name="MachineGun" type="Node2D" parent="Components/Guns"]
 script = ExtResource("5_j2y77")
-fire_rate = 0.001
+fire_rate = 0.1
 shooter_type = "player"
 sound = ExtResource("7_3jmyp")
-soundVolume = -10
+soundVolume = -30
 
 [node name="Sprite2D" type="Sprite2D" parent="Components/Guns/MachineGun"]
 
@@ -193,8 +193,10 @@ soundVolume = -25
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 56.0
-offset_bottom = 56.0
+offset_left = -52.0
+offset_top = -64.0
+offset_right = 52.0
+offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
@@ -210,4 +212,4 @@ panning_strength = 0.69
 
 [node name="WingFlap" type="AudioStreamPlayer2D" parent="Components/Audio"]
 stream = ExtResource("10_yuawn")
-volume_db = 15.0
+pitch_scale = 3.0
