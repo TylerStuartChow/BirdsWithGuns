@@ -11,8 +11,6 @@ class_name Enemy
 #------Whenever you create a new enemy. Set these values to something in the inspector, not in this script.------
 @export var difficulty: int
 # had to change this back since it was instantiating null scenes.
-const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
-#@export var bullet_path: PackedScene #does the same thing as the commented code above.
 @export var is_shooting: bool
 
 #var pathing = preload("res://Entities/Characters/Enemy/MovementPatterns/AIPath.tscn")

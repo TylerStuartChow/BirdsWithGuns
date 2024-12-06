@@ -5,6 +5,8 @@ class_name Bullet
 @export var direction: Vector2 = Vector2.RIGHT
 @export var enemy_hit_sound: AudioStream  # Sound to play when an enemy is hit
 @export var player_hit_sound: AudioStream 
+var enemy_bullet_sprite_path: String = "res://Assets/Visual/PowerUps/EnemyBullet.png"
+var player_bullet_sprite_path: String = "res://Assets/Visual/PowerUps/Bullet.png"
 var zdex: int
 signal hit_enemy
 
@@ -14,6 +16,12 @@ var ready_to_collide: bool = false
 var shooter: String
 
 func _ready() -> void:
+	#if $Sprite2D:
+		#if shooter == "player":
+			#$Sprite2D.texture = load(player_bullet_sprite_path)  # Load player bullet texture
+		#elif shooter == "enemy":
+			#$Sprite2D.texture = load(enemy_bullet_sprite_path) 
+	
 	top_level = true
 	z_index = zdex
 	

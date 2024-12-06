@@ -18,8 +18,6 @@ var MAX_VELOCITY: float = 600
 var is_jumping: bool
 var is_floating: bool
 
-#shooting related vars
-const bullet_path = preload("res://Power-ups/Guns/Bullet/Bullet.tscn")
 var facing_direction = Vector2.RIGHT
 var gun_index: int = 0
 

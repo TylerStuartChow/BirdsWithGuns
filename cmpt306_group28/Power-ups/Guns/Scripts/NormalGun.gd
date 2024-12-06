@@ -9,7 +9,12 @@ func shoot(position: Vector2, direction: Vector2):
 	if fire_timer > 0:
 		return
 	for i in range(ammo_per_shot):
-		var bullet = bullet_path.instantiate()
+		if shooter_type == "player":
+			bullet = bullet_path.instantiate() as Bullet
+		elif shooter_type == "enemy":
+			bullet = enemy_bullet_path.instantiate() as Bullet 
+		else:
+			return
 		bullet.position = position
 		var angle = deg_to_rad(spread_angle * (i - ammo_per_shot / 2))
 		bullet.direction = direction.rotated(angle).normalized()
