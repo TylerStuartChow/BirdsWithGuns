@@ -3,7 +3,7 @@ var speed: float = 10
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if get_parent().name!="MainMenu":
+	if get_parent().name=="Main":
 		scroll_base_offset.x -= getSpeed(speed) * delta
 	
 func getSpeed(speed: float) -> float:

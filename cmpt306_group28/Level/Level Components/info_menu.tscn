@@ -1,0 +1,439 @@
+[gd_scene load_steps=44 format=3 uid="uid://bra1uu8g63mj1"]
+
+[ext_resource type="PackedScene" uid="uid://duglj2v0ecaav" path="res://Level/Level Components/background.tscn" id="1_6x6ge"]
+[ext_resource type="Script" path="res://Level/Level Components/Scripts/main_menu.gd" id="1_j8v5u"]
+[ext_resource type="Theme" uid="uid://bdq3p1e0nehbv" path="res://Assets/Visual/Fonts/poco/poco_theme.tres" id="2_y0eew"]
+[ext_resource type="Texture2D" uid="uid://tcksrxg5vd5c" path="res://Assets/Visual/Player/Player.png" id="3_lta2g"]
+[ext_resource type="Texture2D" uid="uid://esxdy0xa8nav" path="res://Assets/Visual/Enemy/ClayPigeon.png" id="4_vb1al"]
+[ext_resource type="Texture2D" uid="uid://chioldbg4mgqc" path="res://Assets/Visual/Enemy/Enemy_Duck.png" id="5_gvsww"]
+[ext_resource type="Texture2D" uid="uid://kln1yvy6rstb" path="res://Assets/Visual/Enemy/Falcon.png" id="6_avisk"]
+[ext_resource type="Texture2D" uid="uid://dqnpbrs53oc2s" path="res://Assets/Visual/Enemy/BrownBird.png" id="7_v0ebj"]
+[ext_resource type="Texture2D" uid="uid://cal4os1jkjod4" path="res://Assets/Visual/PowerUps/UltraFireRatePowerUp.png" id="9_cxpi2"]
+[ext_resource type="Texture2D" uid="uid://cwr20nvfiuqd5" path="res://Assets/Visual/PowerUps/Shotgun.png" id="10_m8lhc"]
+[ext_resource type="Texture2D" uid="uid://bms54ngve83md" path="res://Assets/Visual/PowerUps/FireRatePowerUp.png" id="12_e03j7"]
+[ext_resource type="Texture2D" uid="uid://b7072mryhtpym" path="res://Assets/Visual/PowerUps/GlidePowerUp.png" id="13_13726"]
+[ext_resource type="Texture2D" uid="uid://yu3u0dvsb713" path="res://Assets/Visual/PowerUps/MachineGun.png" id="14_uko0v"]
+[ext_resource type="Texture2D" uid="uid://bf400fh4pfdss" path="res://Assets/Visual/PowerUps/HeartPowerUp.png" id="15_mmf3y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6ubg"]
+atlas = ExtResource("3_lta2g")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuocg"]
+atlas = ExtResource("3_lta2g")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1drbs"]
+atlas = ExtResource("3_lta2g")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efycs"]
+atlas = ExtResource("3_lta2g")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i53vf"]
+atlas = ExtResource("3_lta2g")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqfcq"]
+atlas = ExtResource("3_lta2g")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q60ur"]
+atlas = ExtResource("3_lta2g")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2sb1"]
+atlas = ExtResource("3_lta2g")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s4dn1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6ubg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuocg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1drbs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efycs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i53vf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqfcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q60ur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2sb1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2c81"]
+atlas = ExtResource("4_vb1al")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37udi"]
+atlas = ExtResource("4_vb1al")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aildk"]
+atlas = ExtResource("4_vb1al")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mapwa"]
+atlas = ExtResource("4_vb1al")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_84yhm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2c81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37udi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aildk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mapwa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mmgb"]
+atlas = ExtResource("7_v0ebj")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ajyd"]
+atlas = ExtResource("7_v0ebj")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2domm"]
+atlas = ExtResource("7_v0ebj")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11ntd"]
+atlas = ExtResource("7_v0ebj")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qronv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3mmgb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ajyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2domm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11ntd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3yhk"]
+atlas = ExtResource("5_gvsww")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b004q"]
+atlas = ExtResource("5_gvsww")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3lws"]
+atlas = ExtResource("5_gvsww")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8e86m"]
+atlas = ExtResource("5_gvsww")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nh0ld"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3yhk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b004q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3lws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8e86m")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5qw7"]
+atlas = ExtResource("6_avisk")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdhro"]
+atlas = ExtResource("6_avisk")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxej5"]
+atlas = ExtResource("6_avisk")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlhjd"]
+atlas = ExtResource("6_avisk")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fsd6v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5qw7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdhro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxej5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlhjd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="InfoMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j8v5u")
+
+[node name="Background" parent="." instance=ExtResource("1_6x6ge")]
+
+[node name="BackBtn" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -519.0
+offset_top = -132.0
+offset_right = -393.0
+offset_bottom = -51.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_y0eew")
+text = "Back"
+
+[node name="Controls" type="Label" parent="."]
+offset_left = 44.0
+offset_top = 52.0
+offset_right = 546.0
+offset_bottom = 84.0
+theme = ExtResource("2_y0eew")
+theme_override_colors/font_color = Color(0.513678, 1, 0.48175, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Press Spacebar or tap your screen to flap"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Controls"]
+position = Vector2(207, 99)
+sprite_frames = SubResource("SpriteFrames_s4dn1")
+autoplay = "default"
+frame_progress = 0.0706365
+
+[node name="Enemies" type="Label" parent="."]
+offset_left = 630.0
+offset_top = 45.0
+offset_right = 1117.0
+offset_bottom = 102.0
+theme = ExtResource("2_y0eew")
+theme_override_colors/font_color = Color(0.999994, 0.326973, 0.473311, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Get bonus points by shooting down enemies
+"
+
+[node name="Pigeon" type="AnimatedSprite2D" parent="Enemies"]
+position = Vector2(46, 89)
+sprite_frames = SubResource("SpriteFrames_84yhm")
+autoplay = "default"
+frame_progress = 0.386373
+
+[node name="BrownBird" type="AnimatedSprite2D" parent="Enemies"]
+position = Vector2(170, 122)
+scale = Vector2(1.92188, 1.98438)
+sprite_frames = SubResource("SpriteFrames_qronv")
+autoplay = "default"
+frame_progress = 0.71569
+flip_h = true
+
+[node name="Duck" type="AnimatedSprite2D" parent="Enemies"]
+position = Vector2(292, 75)
+sprite_frames = SubResource("SpriteFrames_nh0ld")
+autoplay = "default"
+frame_progress = 0.308245
+
+[node name="Falcon" type="AnimatedSprite2D" parent="Enemies"]
+position = Vector2(429, 122)
+sprite_frames = SubResource("SpriteFrames_fsd6v")
+autoplay = "default"
+frame_progress = 0.28567
+
+[node name="PowerUps" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.5
+offset_top = -112.0
+offset_right = 102.5
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_y0eew")
+theme_override_colors/font_color = Color(0.961308, 0.7267, 0.409204, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Collect power-ups!"
+
+[node name="Regen" type="Label" parent="PowerUps"]
+offset_left = -185.5
+offset_top = 147.0
+offset_right = 89.5
+offset_bottom = 174.0
+theme = ExtResource("2_y0eew")
+theme_override_constants/outline_size = 5
+text = "Regenarates health over time"
+
+[node name="regen1" type="Sprite2D" parent="PowerUps/Regen"]
+position = Vector2(-42, 40)
+scale = Vector2(0.973066, 1.01486)
+texture = ExtResource("15_mmf3y")
+
+[node name="regen2" type="Sprite2D" parent="PowerUps/Regen/regen1"]
+position = Vector2(-0.358521, -39.4096)
+scale = Vector2(1.05009, 1.04722)
+texture = ExtResource("15_mmf3y")
+
+[node name="regen3" type="Sprite2D" parent="PowerUps/Regen/regen1/regen2"]
+position = Vector2(0.0346069, 18.6597)
+scale = Vector2(0.997843, 1.04889)
+texture = ExtResource("15_mmf3y")
+
+[node name="FireRate" type="Label" parent="PowerUps"]
+offset_left = 238.5
+offset_top = 150.0
+offset_right = 551.5
+offset_bottom = 177.0
+theme = ExtResource("2_y0eew")
+theme_override_constants/outline_size = 5
+text = "Slightly increases fire rate"
+
+[node name="FireRate" type="Sprite2D" parent="PowerUps/FireRate"]
+position = Vector2(-48, 13)
+scale = Vector2(1.06644, 1.28232)
+texture = ExtResource("12_e03j7")
+
+[node name="SuperFireRate" type="Label" parent="PowerUps"]
+offset_left = -9.5
+offset_top = 226.0
+offset_right = 303.5
+offset_bottom = 253.0
+theme = ExtResource("2_y0eew")
+theme_override_constants/outline_size = 5
+text = "Signifficantly increases fire rate"
+
+[node name="SuperFireRate" type="Sprite2D" parent="PowerUps/SuperFireRate"]
+position = Vector2(-41, 17)
+scale = Vector2(1.10156, 1.20361)
+texture = ExtResource("9_cxpi2")
+
+[node name="MachineGun" type="Label" parent="PowerUps"]
+offset_left = -17.5
+offset_top = 318.0
+offset_right = 295.5
+offset_bottom = 345.0
+theme = ExtResource("2_y0eew")
+theme_override_constants/outline_size = 5
+text = "Machinegun"
+
+[node name="MachineGun" type="Sprite2D" parent="PowerUps/MachineGun"]
+position = Vector2(-65, 6.99999)
+scale = Vector2(1.64844, 1.98486)
+texture = ExtResource("14_uko0v")
+
+[node name="Shotgun" type="Label" parent="PowerUps"]
+offset_left = 268.5
+offset_top = 323.0
+offset_right = 581.5
+offset_bottom = 350.0
+theme = ExtResource("2_y0eew")
+theme_override_constants/outline_size = 5
+text = "Shotgun"
+
+[node name="Shotgun" type="Sprite2D" parent="PowerUps/Shotgun"]
+position = Vector2(-57, 10)
+scale = Vector2(1.27643, 1.84309)
+texture = ExtResource("10_m8lhc")
+
+[node name="Glide" type="Label" parent="PowerUps"]
+offset_left = 241.5
+offset_top = 69.0
+offset_right = 554.5
+offset_bottom = 96.0
+theme = ExtResource("2_y0eew")
+theme_override_constants/outline_size = 5
+text = "Makes you as light as a feather!"
+
+[node name="Glide" type="Sprite2D" parent="PowerUps/Glide"]
+position = Vector2(-51, 9)
+scale = Vector2(1.79987, 1.83528)
+texture = ExtResource("13_13726")
+
+[node name="Heart" type="Label" parent="PowerUps"]
+offset_left = -181.0
+offset_top = 59.0
+offset_right = 37.0
+offset_bottom = 86.0
+theme = ExtResource("2_y0eew")
+theme_override_constants/outline_size = 5
+text = "Restores 1 health point"
+
+[node name="Heart2" type="Sprite2D" parent="PowerUps/Heart"]
+position = Vector2(-46.0001, 18)
+scale = Vector2(1.70703, 1.74243)
+texture = ExtResource("15_mmf3y")
+
+[connection signal="pressed" from="BackBtn" to="." method="_on_back_btn_pressed"]
