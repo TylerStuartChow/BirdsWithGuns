@@ -135,7 +135,7 @@ color = Color(0, 0, 0, 0.196078)
 
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
 position = Vector2(128, 344)
-health = 3
+health = 5
 
 [node name="Spawner" type="Node2D" parent="."]
 script = ExtResource("3_7ba2e")
