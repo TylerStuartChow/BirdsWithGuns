@@ -15,7 +15,8 @@ func _process(delta: float) -> void:
 		time_passed = 0.0
 		add_point(1)
 	
-	displayUI()
+	if get_parent().name!="HighScoreMenu":
+		displayUI()
 	
 
 
@@ -28,6 +29,6 @@ func displayUI() -> void:
 	$HealthLabel.text = "HP: " + str(Gamemanager.player.health)
 	
 	
-	
-	
-	
+
+func _on_back_btn_pressed() -> void:
+	get_tree().change_scene_to_file("res://Level/Level Components/main_menu.tscn")

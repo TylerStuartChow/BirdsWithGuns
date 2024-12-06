@@ -3,7 +3,8 @@ var speed: float = 10
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	scroll_base_offset.x -= getSpeed(speed) * delta
+	if get_parent().name!="MainMenu":
+		scroll_base_offset.x -= getSpeed(speed) * delta
 	
 func getSpeed(speed: float) -> float:
 	var score: int = Gamemanager.score
