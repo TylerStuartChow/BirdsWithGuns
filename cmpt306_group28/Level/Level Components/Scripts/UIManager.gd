@@ -25,7 +25,7 @@ func add_point(points: int = 1):
 func displayUI() -> void:
 	$ScoreLabel.text = "Score: " + str(Gamemanager.score)
 	
-	$HealthLabel.text = "HP: " + str(Gamemanager.player.health)
+	$HealthLabel.text = "x " + str(Gamemanager.player.health)
 	
 	
 	
