@@ -29,6 +29,8 @@ var isInvincible: bool = false
 var invincibleTimer: float = 0.0
 var invincibleBlinkTimer: float = 0.0
 @export var invincibilityStartTime: float
+@export var player_hit_sound: AudioStream 
+
 
 func _ready() -> void:
 	defaultGravity = GRAVITY
@@ -152,6 +154,8 @@ func Hit(damage: int):
 	Gamemanager.camera_shake()
 	if !isInvincible:
 		health -= damage
+		play_sound(player_hit_sound, -10)
+		
 		if health <= 0:
 			Die()
 		
@@ -164,3 +168,15 @@ func Die():
 		background_music.stop()
 		#background_music.stream = null
 	Gamemanager.game_over()
+
+
+
+func play_sound(sound: AudioStream, volume_db: float = 0.0):
+	if sound:
+		var audio_player = AudioStreamPlayer.new()
+		audio_player.stream = sound
+		audio_player.volume_db = volume_db
+		get_tree().current_scene.add_child(audio_player)  # Add to the bullet node temporarily
+		audio_player.play()
+		audio_player.connect("finished", Callable(audio_player, "queue_free"))
+		

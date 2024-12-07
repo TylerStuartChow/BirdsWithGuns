@@ -51,7 +51,7 @@ func _on_body_entered(body):
 			emit_signal("hit_enemy", body)
 			queue_free()  # Remove the bullet
 		elif (body is Player) and shooter == "enemy":
-			play_sound(player_hit_sound, -10)
+			#play_sound(player_hit_sound, -10)
 			body.Hit(1)
 			queue_free()
 

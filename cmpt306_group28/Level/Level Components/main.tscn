@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=18 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://duglj2v0ecaav" path="res://Level/Level Components/background.tscn" id="4_j5wpi"]
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
 [ext_resource type="PackedScene" uid="uid://d1rhuel8lhirs" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="5_p7kep"]
+[ext_resource type="AudioStream" uid="uid://dyb6tb6a0c6ms" path="res://Assets/Audio/general/hit 1.wav" id="7_fm0he"]
 [ext_resource type="PackedScene" uid="uid://dovd13dpco5ut" path="res://Entities/Characters/Enemy/Shotgun_enemy.tscn" id="9_yic5e"]
 [ext_resource type="PackedScene" uid="uid://w3xyn50yqele" path="res://Entities/Characters/Enemy/Bomber_enemy.tscn" id="10_5tey6"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/Camera.gd" id="10_iv4ba"]
@@ -122,6 +123,7 @@ script = ExtResource("2_ubmy3")
 
 [node name="Player" parent="." instance=ExtResource("1_recvs")]
 position = Vector2(128, 344)
+player_hit_sound = ExtResource("7_fm0he")
 health = 5
 
 [node name="Spawner" type="Node2D" parent="."]

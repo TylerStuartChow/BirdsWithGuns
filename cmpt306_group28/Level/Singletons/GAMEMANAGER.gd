@@ -3,8 +3,8 @@ extends Node
 #some variables that we want to make accesible to everyone.
 
 
-var score: int
-var highScore: int
+var score: int = 0
+var highScore: int = 0
 var saveFilePath = "user://SaveData" #saves the file is in user/AppData/Roaming/Godot/app_userdata/cmpt306_group28
 
 var player: Player
