@@ -1,10 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://cw4alxsd7squu"]
+[gd_scene load_steps=5 format=3 uid="uid://cw4alxsd7squu"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/main_menu.gd" id="1_jqecr"]
 [ext_resource type="PackedScene" uid="uid://duglj2v0ecaav" path="res://Level/Level Components/background.tscn" id="2_hcv10"]
 [ext_resource type="Theme" uid="uid://bdq3p1e0nehbv" path="res://Assets/Visual/Fonts/poco/poco_theme.tres" id="2_wjhwo"]
+[ext_resource type="FontFile" uid="uid://c1ddwlicxegnf" path="res://Assets/Visual/Fonts/connection_ii/ConnectionII.otf" id="4_t52sd"]
 
 [node name="MainMenu" type="Control"]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,6 +23,8 @@ offset_top = 433.0
 offset_right = 367.0
 offset_bottom = 514.0
 theme = ExtResource("2_wjhwo")
+theme_override_colors/font_color = Color(0.0847003, 0.634973, 0.263938, 1)
+theme_override_constants/outline_size = 6
 text = "Start"
 
 [node name="HighScore" type="Button" parent="."]
@@ -30,6 +34,8 @@ offset_top = 433.0
 offset_right = 548.0
 offset_bottom = 514.0
 theme = ExtResource("2_wjhwo")
+theme_override_colors/font_color = Color(0.705059, 0.475513, 0.133694, 1)
+theme_override_constants/outline_size = 6
 text = "High Score
 "
 
@@ -40,6 +46,8 @@ offset_top = 434.0
 offset_right = 902.0
 offset_bottom = 515.0
 theme = ExtResource("2_wjhwo")
+theme_override_colors/font_color = Color(0.575993, 0.163959, 0.193627, 1)
+theme_override_constants/outline_size = 6
 text = "Quit"
 
 [node name="Info" type="Button" parent="."]
@@ -49,6 +57,7 @@ offset_top = 434.0
 offset_right = 737.0
 offset_bottom = 515.0
 theme = ExtResource("2_wjhwo")
+theme_override_constants/outline_size = 6
 text = "Help
 "
 
@@ -61,16 +70,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -190.5
-offset_top = -34.0
-offset_right = 190.5
-offset_bottom = 34.0
+offset_left = -324.5
+offset_top = -137.0
+offset_right = 324.5
+offset_bottom = -57.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_wjhwo")
 theme_type_variation = &"HeaderLarge"
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 56
+theme_override_colors/font_color = Color(0, 0.6034, 0.274153, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_t52sd")
+theme_override_font_sizes/font_size = 80
 text = "Birds With Guns"
 
 [connection signal="pressed" from="StartBtn" to="." method="_on_button_pressed"]

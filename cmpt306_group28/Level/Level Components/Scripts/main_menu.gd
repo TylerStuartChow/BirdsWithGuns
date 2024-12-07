@@ -14,6 +14,7 @@ func _ready() -> void:
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Level/Level Components/main.tscn")
+	
 
 
 func _on_high_score_pressed() -> void:

@@ -224,6 +224,7 @@ animations = [{
 }]
 
 [node name="InfoMenu" type="Control"]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -251,6 +252,7 @@ theme = ExtResource("2_y0eew")
 text = "Back"
 
 [node name="Controls" type="Label" parent="."]
+layout_mode = 0
 offset_left = 44.0
 offset_top = 52.0
 offset_right = 546.0
@@ -267,9 +269,10 @@ text = "Press Spacebar or tap your screen to flap"
 position = Vector2(207, 99)
 sprite_frames = SubResource("SpriteFrames_s4dn1")
 autoplay = "default"
-frame_progress = 0.0706365
+frame_progress = 0.389423
 
 [node name="Enemies" type="Label" parent="."]
+layout_mode = 0
 offset_left = 630.0
 offset_top = 45.0
 offset_right = 1117.0
@@ -287,27 +290,27 @@ text = "Get bonus points by shooting down enemies
 position = Vector2(46, 89)
 sprite_frames = SubResource("SpriteFrames_84yhm")
 autoplay = "default"
-frame_progress = 0.386373
+frame_progress = 0.488979
 
 [node name="BrownBird" type="AnimatedSprite2D" parent="Enemies"]
 position = Vector2(170, 122)
 scale = Vector2(1.92188, 1.98438)
 sprite_frames = SubResource("SpriteFrames_qronv")
 autoplay = "default"
-frame_progress = 0.71569
+frame_progress = 0.818296
 flip_h = true
 
 [node name="Duck" type="AnimatedSprite2D" parent="Enemies"]
 position = Vector2(292, 75)
 sprite_frames = SubResource("SpriteFrames_nh0ld")
 autoplay = "default"
-frame_progress = 0.308245
+frame_progress = 0.410852
 
 [node name="Falcon" type="AnimatedSprite2D" parent="Enemies"]
 position = Vector2(429, 122)
 sprite_frames = SubResource("SpriteFrames_fsd6v")
 autoplay = "default"
-frame_progress = 0.28567
+frame_progress = 0.388276
 
 [node name="PowerUps" type="Label" parent="."]
 layout_mode = 1
@@ -329,6 +332,7 @@ theme_override_font_sizes/font_size = 26
 text = "Collect power-ups!"
 
 [node name="Regen" type="Label" parent="PowerUps"]
+layout_mode = 0
 offset_left = -185.5
 offset_top = 147.0
 offset_right = 89.5
@@ -353,6 +357,7 @@ scale = Vector2(0.997843, 1.04889)
 texture = ExtResource("15_mmf3y")
 
 [node name="FireRate" type="Label" parent="PowerUps"]
+layout_mode = 0
 offset_left = 238.5
 offset_top = 150.0
 offset_right = 551.5
@@ -367,6 +372,7 @@ scale = Vector2(1.06644, 1.28232)
 texture = ExtResource("12_e03j7")
 
 [node name="SuperFireRate" type="Label" parent="PowerUps"]
+layout_mode = 0
 offset_left = -9.5
 offset_top = 226.0
 offset_right = 303.5
@@ -381,6 +387,7 @@ scale = Vector2(1.10156, 1.20361)
 texture = ExtResource("9_cxpi2")
 
 [node name="MachineGun" type="Label" parent="PowerUps"]
+layout_mode = 0
 offset_left = -17.5
 offset_top = 318.0
 offset_right = 295.5
@@ -395,6 +402,7 @@ scale = Vector2(1.64844, 1.98486)
 texture = ExtResource("14_uko0v")
 
 [node name="Shotgun" type="Label" parent="PowerUps"]
+layout_mode = 0
 offset_left = 268.5
 offset_top = 323.0
 offset_right = 581.5
@@ -409,6 +417,7 @@ scale = Vector2(1.27643, 1.84309)
 texture = ExtResource("10_m8lhc")
 
 [node name="Glide" type="Label" parent="PowerUps"]
+layout_mode = 0
 offset_left = 241.5
 offset_top = 69.0
 offset_right = 554.5
@@ -423,6 +432,7 @@ scale = Vector2(1.79987, 1.83528)
 texture = ExtResource("13_13726")
 
 [node name="Heart" type="Label" parent="PowerUps"]
+layout_mode = 0
 offset_left = -181.0
 offset_top = 59.0
 offset_right = 37.0

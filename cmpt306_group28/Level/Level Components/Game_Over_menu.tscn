@@ -1,0 +1,145 @@
+[gd_scene load_steps=3 format=3 uid="uid://yborldlhhpf6"]
+
+[ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_a2aee"]
+[ext_resource type="Theme" uid="uid://bdq3p1e0nehbv" path="res://Assets/Visual/Fonts/poco/poco_theme.tres" id="2_yse0t"]
+
+[node name="GameOver" type="Control"]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 1
+script = ExtResource("1_a2aee")
+
+[node name="GameOverMsg" type="Label" parent="CanvasLayer"]
+process_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -141.0
+offset_top = 168.0
+offset_right = 141.0
+offset_bottom = 240.0
+grow_horizontal = 2
+theme = ExtResource("2_yse0t")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 60
+text = "Game Over!"
+horizontal_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.0
+offset_top = -22.0
+offset_right = 78.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme = ExtResource("2_yse0t")
+theme_override_colors/font_color = Color(1, 0.780392, 0.12549, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "High score: "
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+process_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -162.0
+offset_top = 336.0
+offset_right = 162.0
+offset_bottom = 408.0
+grow_horizontal = 2
+theme = ExtResource("2_yse0t")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 25
+text = "Your score:"
+horizontal_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="CanvasLayer"]
+process_mode = 3
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -534.0
+offset_top = 55.0
+offset_right = -210.0
+offset_bottom = 127.0
+grow_horizontal = 2
+theme = ExtResource("2_yse0t")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+
+[node name="GameOverMsg2" type="Label" parent="CanvasLayer"]
+process_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.5
+offset_top = 229.0
+offset_right = 204.5
+offset_bottom = 301.0
+grow_horizontal = 2
+theme = ExtResource("2_yse0t")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 25
+text = "Press Spacebar or press try again button to continue"
+horizontal_alignment = 1
+
+[node name="TryAgain" type="Button" parent="CanvasLayer"]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.5
+offset_top = 84.5
+offset_right = 69.5
+offset_bottom = 165.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_yse0t")
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 25
+text = "Try Again"
+
+[node name="BackBtn" type="Button" parent="CanvasLayer"]
+process_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -63.0
+offset_top = -140.0
+offset_right = 63.0
+offset_bottom = -59.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_yse0t")
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 25
+text = "Back"
+
+[connection signal="pressed" from="CanvasLayer/TryAgain" to="CanvasLayer" method="_on_try_again_pressed"]
+[connection signal="pressed" from="CanvasLayer/BackBtn" to="CanvasLayer" method="_on_back_btn_pressed"]
