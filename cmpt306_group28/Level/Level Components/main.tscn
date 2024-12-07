@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=17 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/tutorial_and_end.gd" id="2_ubmy3"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/EnemySpawner.gd" id="3_7ba2e"]
 [ext_resource type="PackedScene" uid="uid://bsv7tj3hjkayy" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_cbyl4"]
+[ext_resource type="Theme" uid="uid://bdq3p1e0nehbv" path="res://Assets/Visual/Fonts/poco/poco_theme.tres" id="3_rykvc"]
 [ext_resource type="PackedScene" uid="uid://duglj2v0ecaav" path="res://Level/Level Components/background.tscn" id="4_j5wpi"]
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
 [ext_resource type="PackedScene" uid="uid://d1rhuel8lhirs" path="res://Entities/Characters/Enemy/Rushing_Enemy.tscn" id="5_p7kep"]
@@ -109,27 +110,13 @@ offset_top = 287.0
 offset_bottom = -268.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_rykvc")
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 60
-text = "Press Space to start"
+text = "Press Spacebar or tap to flap"
 horizontal_alignment = 1
 script = ExtResource("2_ubmy3")
-
-[node name="ColorRect" type="ColorRect" parent="UI/tutorial_and_end"]
-z_index = -1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -360.0
-offset_top = -45.5
-offset_right = 360.0
-offset_bottom = 46.5
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.196078)
 
 [node name="Background" parent="." instance=ExtResource("4_j5wpi")]
 

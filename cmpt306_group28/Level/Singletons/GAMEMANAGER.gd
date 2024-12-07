@@ -29,7 +29,7 @@ func game_start():
 		get_tree().paused=false
 	if !is_game_started:
 		score = 0
-		get_tree().paused=true
+		get_tree().paused=false
 
 func game_over():
 	is_game_over=true

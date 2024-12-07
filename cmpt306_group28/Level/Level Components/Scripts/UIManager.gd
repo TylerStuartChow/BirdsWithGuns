@@ -4,7 +4,7 @@ var time_passed: float = 0.0
 
 func _ready() -> void:
 	$HighScoreLabel.text = "High Score: " + str(Gamemanager.highScore)
-
+	$ScoreLabel.text = "Your Score: " + str(Gamemanager.score)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -15,7 +15,9 @@ func _process(delta: float) -> void:
 		time_passed = 0.0
 		add_point(1)
 	
-	displayUI()
+	if get_parent().name=="Main":
+		displayUI()
+	
 	
 
 
@@ -31,3 +33,13 @@ func displayUI() -> void:
 	
 	
 	
+
+
+func _on_back_btn_pressed() -> void:
+	get_tree().change_scene_to_file("res://Level/Level Components/main_menu.tscn")
+
+
+func _on_try_again_pressed() -> void:
+	Gamemanager.is_game_over = false;
+	Gamemanager.score = 0;
+	get_tree().reload_current_scene()
