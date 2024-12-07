@@ -10,10 +10,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	#if text == "":
-	#	$ColorRect.visible = false
-	#else:
-	#	$ColorRect.visible = true
+	if text == "":
+		$ColorRect.visible = false
+	else:
+		$ColorRect.visible = true
 	
 	if Input.is_action_just_pressed("Jump"):
 		text = ""

@@ -11,5 +11,7 @@ func getSpeed(speed: float) -> float:
 	
 	if (score > 10 && score < 200):
 		speed = score
+	elif (score >=200):
+		speed = 200
 	
 	return speed

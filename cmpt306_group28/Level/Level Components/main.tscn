@@ -1,10 +1,11 @@
-[gd_scene load_steps=18 format=3 uid="uid://dcta1jysule8u"]
+[gd_scene load_steps=19 format=3 uid="uid://dcta1jysule8u"]
 
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/UIManager.gd" id="1_jvn5l"]
 [ext_resource type="PackedScene" uid="uid://fxvq4xo527wg" path="res://Entities/Characters/Player/Player.tscn" id="1_recvs"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/tutorial_and_end.gd" id="2_ubmy3"]
 [ext_resource type="Script" path="res://Level/Level Components/Scripts/EnemySpawner.gd" id="3_7ba2e"]
 [ext_resource type="PackedScene" uid="uid://bsv7tj3hjkayy" path="res://Entities/Characters/Enemy/Shooting_enemy.tscn" id="3_cbyl4"]
+[ext_resource type="Texture2D" uid="uid://bf400fh4pfdss" path="res://Assets/Visual/PowerUps/HeartPowerUp.png" id="3_dhiek"]
 [ext_resource type="Theme" uid="uid://bdq3p1e0nehbv" path="res://Assets/Visual/Fonts/poco/poco_theme.tres" id="3_rykvc"]
 [ext_resource type="PackedScene" uid="uid://duglj2v0ecaav" path="res://Level/Level Components/background.tscn" id="4_j5wpi"]
 [ext_resource type="PackedScene" uid="uid://bbu1ekfgpj5g2" path="res://Level/Level Components/ScoreLabel.tscn" id="5_btkl1"]
@@ -52,7 +53,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 4, -0.25, 0, 0.25, 0, -4, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 2, -0.25, 0, 0.25, 0, -2, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5)
 }
 tracks/1/type = "bezier"
@@ -63,7 +64,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.5, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0, 0.166667, 0.333333, 0.5)
 }
 
@@ -78,29 +79,53 @@ _data = {
 [node name="UI" type="CanvasLayer" parent="."]
 script = ExtResource("1_jvn5l")
 
+[node name="ColorRect" type="ColorRect" parent="UI"]
+offset_left = 36.0
+offset_right = 144.0
+offset_bottom = 64.0
+color = Color(0, 0, 0, 0.27451)
+
+[node name="ColorRect2" type="ColorRect" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_right = 96.0
+offset_bottom = 64.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.27451)
+
 [node name="ScoreLabel" parent="UI" instance=ExtResource("5_btkl1")]
-offset_left = -574.0
-offset_top = 28.0
-offset_right = -446.0
-offset_bottom = 51.0
-horizontal_alignment = 0
-metadata/_edit_use_anchors_ = true
+offset_top = 35.0
+offset_bottom = 58.0
 
 [node name="HighScoreLabel" type="Label" parent="UI"]
-offset_left = 2.0
-offset_top = 45.0
-offset_right = 126.0
-offset_bottom = 71.0
-text = "High Score:"
-metadata/_edit_use_anchors_ = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.0
+offset_right = 62.0
+offset_bottom = 26.0
+grow_horizontal = 2
+text = "High Score:
+"
+horizontal_alignment = 1
 
 [node name="HealthLabel" type="Label" parent="UI"]
-offset_left = 3.0
-offset_top = 12.0
-offset_right = 43.0
-offset_bottom = 35.0
-text = "HP:"
-metadata/_edit_use_anchors_ = true
+offset_left = 92.0
+offset_top = 16.0
+offset_right = 132.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 28
+text = "x 3
+"
+
+[node name="TextureRect" type="TextureRect" parent="UI"]
+offset_left = 48.0
+offset_top = 16.0
+offset_right = 88.0
+offset_bottom = 56.0
+texture = ExtResource("3_dhiek")
 
 [node name="tutorial_and_end" type="Label" parent="UI"]
 process_mode = 3
@@ -118,6 +143,28 @@ theme_override_font_sizes/font_size = 60
 text = "Press Spacebar or tap to flap"
 horizontal_alignment = 1
 script = ExtResource("2_ubmy3")
+
+[node name="ColorRect" type="ColorRect" parent="UI/tutorial_and_end"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -415.0
+offset_top = -42.5
+offset_right = 411.0
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.196078)
+
+[node name="Control" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Background" parent="." instance=ExtResource("4_j5wpi")]
 

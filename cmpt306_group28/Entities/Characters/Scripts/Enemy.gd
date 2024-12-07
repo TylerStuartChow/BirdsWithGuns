@@ -43,7 +43,7 @@ var explosion_spd = 0.1
 var explosion_linger=0.5
 
 #------------------For drops
-@export var powerUpChance: float = 5
+@export var powerUpChance: float = 2.5
 @export var gunChance: float = 2.5
 
 const powerUp_path = preload("res://Power-ups/Non-Gun/Collectable.tscn")
